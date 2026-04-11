@@ -1,0 +1,133 @@
+{
+  "layer": "top",
+  "position": "top",
+  "height": 38,
+  "spacing": 10,
+  "margin-top": 10,
+  "margin-left": 14,
+  "margin-right": 14,
+
+  "modules-left": ["hyprland/workspaces", "hyprland/window"],
+  "modules-center": ["clock"],
+  "modules-right": [
+    "idle_inhibitor",
+    "bluetooth",
+    "network",
+    "cpu",
+    "memory",
+    "pulseaudio",
+    "battery",
+    "tray",
+    "custom/power"
+  ],
+
+  "hyprland/workspaces": {
+    "disable-scroll": true,
+    "all-outputs": true,
+    "active-only": false,
+    "format": "{name}"
+  },
+
+  "hyprland/window": {
+    "format": "󱂬  {}",
+    "separate-outputs": true,
+    "rewrite": {
+      "(.*) - Mozilla Firefox": "$1",
+      "(.*) - Chromium": "$1",
+      "(.*) - ghostty": "$1"
+    },
+    "max-length": 56
+  },
+
+  "clock": {
+    "interval": 1,
+    "format": "󰃭  {:%a %d %b  ·  %H:%M}",
+    "format-alt": "󰥔  {:%Y-%m-%d  ·  %H:%M:%S}",
+    "tooltip-format": "<big>{:%A, %d %B %Y}</big>\n<tt>{calendar}</tt>\nWeek {:%V}  •  {:%Z}",
+    "calendar": {
+      "mode": "month",
+      "weeks-pos": "right",
+      "on-scroll": 1
+    },
+    "actions": {
+      "on-click-right": "mode",
+      "on-scroll-up": "shift_up",
+      "on-scroll-down": "shift_down"
+    }
+  },
+
+  "idle_inhibitor": {
+    "format": "{icon}",
+    "format-icons": {
+      "activated": "󰅶",
+      "deactivated": "󰛊"
+    },
+    "tooltip-format-activated": "Idle inhibitor enabled",
+    "tooltip-format-deactivated": "Idle inhibitor disabled"
+  },
+
+  "bluetooth": {
+    "format": "󰂯  {status}",
+    "format-disabled": "󰂲  Off",
+    "format-off": "󰂲  Off",
+    "format-connected": "󰂱  On",
+    "format-connected-battery": "󰂱  {device_battery_percentage}%",
+    "tooltip-format": "{controller_alias}\n{controller_address}",
+    "tooltip-format-connected": "{controller_alias}\n{num_connections} connected",
+    "tooltip-format-connected-battery": "{device_alias}\nBattery: {device_battery_percentage}%"
+  },
+
+  "network": {
+    "format-wifi": "󰖩  {essid}",
+    "format-ethernet": "󰈀  Wired",
+    "format-linked": "󰌘  Linked",
+    "format-disconnected": "󰖪  Offline",
+    "tooltip-format": "{ifname} via {gwaddr}",
+    "tooltip-format-wifi": "{essid} ({signalStrength}%)\n{ipaddr}/{cidr} via {gwaddr}",
+    "tooltip-format-ethernet": "{ifname}\n{ipaddr}/{cidr} via {gwaddr}",
+    "on-click": "nm-connection-editor"
+  },
+
+  "cpu": {
+    "interval": 2,
+    "format": "  {usage}%",
+    "tooltip": true
+  },
+
+  "memory": {
+    "interval": 5,
+    "format": "󰍛  {percentage}%",
+    "tooltip-format": "{used:0.1f}G / {total:0.1f}G"
+  },
+
+  "pulseaudio": {
+    "format": "{icon}  {volume}%",
+    "format-muted": "󰝟  muted",
+    "format-icons": {
+      "default": ["󰕿", "󰖀", "󰕾"]
+    },
+    "scroll-step": 5,
+    "on-click": "pactl set-sink-mute @DEFAULT_SINK@ toggle"
+  },
+
+  "battery": {
+    "states": {
+      "warning": 30,
+      "critical": 15
+    },
+    "format": "{icon}  {capacity}%",
+    "format-charging": "󰂄  {capacity}%",
+    "format-plugged": "󰂄  {capacity}%",
+    "format-icons": ["󰂎", "󰁺", "󰁼", "󰁾", "󰂀", "󰂂", "󰁹"]
+  },
+
+  "tray": {
+    "spacing": 10
+  },
+
+  "custom/power": {
+    "format": "",
+    "tooltip": false,
+    "on-click": "~/.config/hypr/waybar/power-menu.sh"
+  }
+}

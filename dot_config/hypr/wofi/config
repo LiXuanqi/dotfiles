@@ -1,0 +1,17 @@
+width=720
+height=420
+location=center
+show=drun
+prompt=Search
+filter_rate=100
+allow_images=true
+image_size=20
+term=ghostty
+gtk_dark=true
+matching=fuzzy
+insensitive=true
+hide_scroll=true
+no_actions=true
+columns=1
+lines=8
+layer=overlay
