@@ -1,50 +1,133 @@
-# dotfiles
+# Dotfiles
 
-Managed with [chezmoi](https://www.chezmoi.io/).
+Personal macOS and Linux configuration managed with [chezmoi](https://www.chezmoi.io/).
+**Configs are shared by default.** Check [platforms.yaml](.chezmoidata/platforms.yaml)
+to see which files and directories belong to one operating system.
 
-## Setup on a New Machine
+## Set up a new machine
 
-```bash
-sh -c "$(curl -fsLS get.chezmoi.io)" -- init --apply LiXuanqi
+1. Install Git and [chezmoi](https://www.chezmoi.io/install/). On a Mac with
+   Homebrew, run `brew install git chezmoi`. On Linux, use your distribution's
+   packages where available.
+2. Clone the repository over HTTPS and preview the changes.
+
+   ```sh
+   chezmoi init https://github.com/LiXuanqi/dotfiles.git
+   chezmoi diff
+   ```
+
+3. Review the diff, then apply the changes and check for anything outstanding.
+
+   ```sh
+   chezmoi apply
+   chezmoi status
+   ```
+
+An empty diff means there's nothing to apply. This can happen on macOS because
+the current app configs are Linux-only. Install the applications separately.
+
+If GitHub SSH is already configured, you can use `chezmoi init --ssh LiXuanqi`
+in step 2 instead. Run only one init command.
+
+## Repository layout
+
+Run `chezmoi cd` to open a shell in the source directory (normally
+`~/.local/share/chezmoi`). Run `exit` to return.
+
+```text
+.
+├── .chezmoidata/
+│   └── platforms.yaml       # OS-specific paths, relative to $HOME
+├── .chezmoiignore.tmpl      # Reads the platform list and skips repo docs
+├── dot_config/              # ~/.config/
+│   ├── ghostty/             # Linux terminal settings
+│   └── hypr/                # Linux desktop settings
+│       ├── hyprland.conf
+│       ├── waybar/
+│       └── wofi/
+├── .gitignore
+└── README.md
 ```
 
-If `chezmoi` is already installed:
+Chezmoi encodes a leading dot as `dot_` in source names. For example,
+`dot_config/ghostty/config.ghostty` becomes `~/.config/ghostty/config.ghostty`.
 
-```bash
-chezmoi init --apply git@github.com:LiXuanqi/dotfiles.git
+## Add a config
+
+| What should use it? | Where to put it |
+| --- | --- |
+| Every machine | Add the file with `chezmoi add`. Leave it out of the platform list. |
+| One operating system | Add the file and list its target file or directory under one OS in `platforms.yaml`. |
+| Every machine, with small differences | Use a shared `.tmpl` file with conditions on `.chezmoi.os`. |
+
+### Shared file
+
+For example, to share an existing Git config, review it for personal details
+and credentials first. This repository is public. Keep private overrides in
+an untracked file such as `~/.gitconfig.local`.
+
+```sh
+chezmoi add ~/.gitconfig
+chezmoi source-path ~/.gitconfig
 ```
 
-## Common Commands
+This creates `dot_gitconfig` at the repository root. No YAML change is needed.
 
-Apply the current repo state:
+### Platform-specific file or directory
 
-```bash
-chezmoi apply
+For example, once `~/.config/rex/init.lua` exists on a Mac, run:
+
+```sh
+chezmoi add ~/.config/rex/init.lua
 ```
 
-Update from the remote repo and apply changes:
+Rex and Homebrew already have macOS entries reserved in
+[platforms.yaml](.chezmoidata/platforms.yaml). For a new app, add a path
+under the appropriate key using the same format:
 
-```bash
-chezmoi update
+```yaml
+platforms:
+  darwin:
+    - .config/rex
+    - .config/homebrew
+  linux:
+    - .config/ghostty
+    - .config/hypr
 ```
 
-See what would change before applying:
+- Use the destination path relative to your home directory, such as
+  `.config/rex`. Omit `~/` and the source prefix `dot_`.
+- A directory entry covers its contents. List a single file if its siblings
+  should stay shared.
+- Put each path under exactly one OS. Listing it under both would exclude it
+  on both systems. Keep shared paths out of the list.
+- The [ignore template](.chezmoiignore.tmpl) reads this list automatically.
+  Check the result with `chezmoi managed` and `chezmoi ignored`.
 
-```bash
-chezmoi diff
+### Shared file with OS-specific lines
+
+For an existing Zsh config, run `chezmoi add --template ~/.zshrc`, then
+`chezmoi edit ~/.zshrc`. In the resulting `dot_zshrc.tmpl`, keep common
+settings outside the conditional blocks.
+
+```gotemplate
+alias ll='ls -la'
+
+{{ if eq .chezmoi.os "darwin" }}
+alias copy='pbcopy'
+{{ end }}
 ```
 
-## Add a New Config
+Preview the rendered file with `chezmoi cat ~/.zshrc`.
 
-Track an existing file:
+## Everyday workflow
 
-```bash
-chezmoi add ~/.config/app/config.toml
-```
-
-Edit a managed file through chezmoi:
-
-```bash
-chezmoi edit ~/.config/app/config.toml
-chezmoi apply
-```
+- Edit a managed source file with `chezmoi edit <target-path>`, then run
+  `chezmoi diff` and `chezmoi apply`.
+- Review repository changes with `chezmoi cd`, `git status --short` and
+  `git diff`. Stage the intended files, review `git diff --cached`, then
+  commit and push. Newly added files may already match your home directory
+  and produce no output from `chezmoi diff`.
+- On another machine, run `chezmoi update` to pull and apply changes. To
+  preview first, run `git -C "$(chezmoi source-path)" pull --ff-only`,
+  then `chezmoi diff` and `chezmoi apply`.
