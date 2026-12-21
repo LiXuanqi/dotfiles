@@ -1,0 +1,39 @@
+[bootstrap.packages]
+
+# Shell
+"brew:starship" = "latest"
+"brew:zoxide" = "latest"
+"brew:fzf" = "latest"
+"brew:atuin" = "latest"
+"brew:zsh-autosuggestions" = "latest"
+"brew:zsh-syntax-highlighting" = "latest"
+
+# CLI utilities
+"brew:bat" = "latest"
+"brew:eza" = "latest"
+"brew:fd" = "latest"
+"brew:ripgrep" = "latest"
+"brew:jq" = "latest"
+
+# GitHub
+"brew:gh" = "latest"
+
+# Development
+"brew:mise" = "latest"
+"brew-cask:codex" = "latest"
+
+# Fonts
+"brew-cask:font-jetbrains-mono-nerd-font" = "latest"
+
+[dotfiles]
+"~/.config/rex/init.lua" = { source = "~/dev/dotfiles/macos/rex/init.lua", mode = "copy" }
+
+# Built-in keyboard only. Keep any future hidutil mappings in this same list.
+[bootstrap.macos.launchd.agents.caps-to-escape]
+program = "/usr/bin/hidutil"
+args = [
+    "property",
+    "--matching", '{"PrimaryUsagePage":1,"PrimaryUsage":6,"Built-In":true}',
+    "--set", '{"UserKeyMapping":[{"HIDKeyboardModifierMappingSrc":0x700000039,"HIDKeyboardModifierMappingDst":0x700000029}]}',
+]
+run_at_load = true

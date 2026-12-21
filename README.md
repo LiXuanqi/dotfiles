@@ -1,150 +1,143 @@
 # Dotfiles
 
-**[Terminal cheat sheet](docs/terminal.md)** — shortcuts, history search, directory jumps, packages and Git aliases.
+[Terminal cheat sheet](docs/terminal.md) · [mise dotfiles](https://mise.jdx.dev/dotfiles.html)
 
-Personal macOS and Linux configuration managed with [chezmoi](https://www.chezmoi.io/).
-**Configs are shared by default.** Check [platforms.yaml](.chezmoidata/platforms.yaml)
-to see which files and directories belong to one operating system.
+One Git checkout manages shared Zsh, Git and Atuin settings, macOS apps and a Linux desktop.
+Mise copies individual files into place. Git holds the source history.
 
-## Set up a new machine
+## New machine
 
-1. Install Git and [chezmoi](https://www.chezmoi.io/install/). On a Mac with
-   Homebrew, run `brew install git chezmoi`. On Linux, use your distribution's
-   packages where available.
-2. Clone the repository over HTTPS and preview the changes.
+Install Git and a recent mise with `mise dot` and `mise bootstrap` (tested with 2026.12.14).
+On macOS, install Homebrew first and run `brew install git mise`. On Linux,
+[install mise](https://mise.jdx.dev/installing-mise.html) and your preferred shell and desktop packages.
 
-   ```sh
-   chezmoi init https://github.com/LiXuanqi/dotfiles.git
-   chezmoi diff
-   ```
+Use this checkout path because the mappings refer to it. Review the files before setup.
 
-3. Review the diff, then apply the changes and check for anything outstanding.
+```sh
+git clone https://github.com/LiXuanqi/dotfiles.git ~/dev/dotfiles
+cd ~/dev/dotfiles
+./setup.sh
+mise dot diff
+mise bootstrap --dry-run
+```
 
-   ```sh
-   chezmoi apply
-   chezmoi status
-   ```
+After reviewing the preview, run:
 
-An empty diff means there's nothing to apply. On macOS, start a new login
-shell after applying the dotfiles. If the Brewfile is present, run
-`brew bundle --global --no-upgrade`, then `exec zsh -l` to activate the tools.
+```sh
+mise bootstrap
+exec zsh -l
+```
 
-If GitHub SSH is already configured, you can use `chezmoi init --ssh LiXuanqi`
-in step 2 instead. Run only one init command.
+The setup script links the shared config, platform modules and `miserc.toml` into
+`~/.config/mise`. It leaves local preferences untouched and stops at conflicting files. Back up and merge local
+settings before retrying. Review any conflicting home files individually.
+Keep your commit email in `~/.gitconfig.local` and sign into GitHub CLI separately.
+
+On Apple Silicon, bootstrap installs missing Homebrew packages, deploys dotfiles,
+then installs Node 24 and pnpm 10. Linux skips the Mac packages. On an Intel Mac,
+install the listed formulae with Homebrew directly. Native `brew:` skips Intel
+Macs and `brew-cask:` cannot detect Intel Homebrew's /usr/local Caskroom.
+Run bootstrap from this checkout to avoid loading another project's tasks.
+
+### Platform selection and optional modules
+
+[Native platform environments](https://mise.jdx.dev/configuration/environments.html)
+are enabled by `auto_env = true` in [miserc.toml](mise/miserc.toml).
+Mise loads the shared config plus the matching OS module. This setting also
+enables platform discovery in project directories. Run `mise config ls` to
+check which files are active.
+
+Linux machines start with shared settings only. To deploy Hyprland, Waybar,
+Wofi and Ghostty on a Linux desktop, run this after setup, before bootstrap:
+
+```sh
+cp -n mise/miserc.local.toml.example ~/.config/mise/miserc.local.toml
+mise dot diff
+```
+
+If you already have local preferences, add `"desktop"` to the existing
+`env` list instead. The Linux module gates these files with a profile variant.
+For a one-time preview, run `mise -E desktop dot diff`. Deselecting the
+profile stops managing those files and leaves existing copies in place.
+
+For another optional [machine module](https://mise.jdx.dev/bootstrap/modules.html),
+add `mise/config.<name>.toml`, rerun `./setup.sh`, then select its name in the
+local `env` list. Keep machine choices outside Git.
+
+### Mac keyboard
+
+On the built-in keyboard, Caps Lock sends Escape. The macOS module installs
+a one-shot LaunchAgent that runs `hidutil` at login. External keyboards are
+untouched. Keep additional built-in key remaps in the same UserKeyMapping
+list because hidutil replaces the entire list.
 
 ### Rex font on macOS
 
-After installing the Brewfile, open Rex and run **Apply JetBrains Mono font**
-from the command palette once per Mac. If Rex was already running during
-setup, run `rex config reload` first. The [Rex action](dot_config/rex/init.lua)
-sets JetBrainsMono Nerd Font Mono to Regular at 14 pt. Rex saves the choice
-locally, so subsequent config reloads preserve any manual adjustments.
+After running `mise bootstrap`, run **Apply JetBrains Mono font** in the Rex
+command palette once per Mac. Run `rex config reload` first if Rex was open.
+The [Rex action](macos/rex/init.lua) selects JetBrainsMono Nerd Font Mono Regular at 14 pt.
 
-## Repository layout
+## Choosing a mise feature
 
-Run `chezmoi cd` to open a shell in the source directory (normally
-`~/.local/share/chezmoi`). Run `exit` to return.
+| Goal | Where to edit | Apply |
+| --- | --- | --- |
+| Install a Mac utility, font or app | [config.macos.toml](mise/config.macos.toml) under `[bootstrap.packages]` | `mise bootstrap packages apply` |
+| Set a default runtime version | [config.toml](mise/config.toml) under `[tools]` | `mise install` |
+| Copy a config file | The relevant module under `[dotfiles]` | `mise dot apply` |
+| Run a repeatable command | Add a named task under `[tasks]` | `mise run NAME` |
 
-```text
-.
-├── .chezmoidata/
-│   └── platforms.yaml       # OS-specific paths, relative to $HOME
-├── .chezmoiignore.tmpl      # Reads the platform list and skips repo docs
-├── docs/terminal.md         # Everyday commands and shortcuts
-├── dot_zprofile             # Login environment
-├── dot_zshrc                # Interactive shell
-├── private_dot_gitconfig    # Shared Git settings
-├── dot_config/              # ~/.config/
-│   ├── homebrew/            # macOS packages and fonts
-│   ├── rex/                 # macOS terminal actions
-│   ├── ghostty/             # Linux terminal settings
-│   └── hypr/                # Linux desktop settings
-│       ├── hyprland.conf
-│       ├── waybar/
-│       └── wofi/
-├── .gitignore
-└── README.md
+For example, to add a formula or cask, put a line like the following in the
+existing macOS package table. These are examples, not extra dependencies.
+
+```toml
+"brew:btop" = "latest"
+"brew-cask:raycast" = "latest"
 ```
 
-Chezmoi encodes a leading dot as `dot_` in source names. For example,
-`dot_config/ghostty/config.ghostty` becomes `~/.config/ghostty/config.ghostty`.
+Preview with `mise bootstrap packages apply --dry-run`, then apply and check
+`mise bootstrap packages status`. Here `latest` accepts any installed version.
+Installing something new can update its dependencies. Removing a declaration
+leaves the installed software in place. Avoid automatic pruning.
 
-## Add a config
+### Upgrades
 
-| What should use it? | Where to put it |
-| --- | --- |
-| Every machine | Add the file with `chezmoi add`. Leave it out of the platform list. |
-| One operating system | Add the file and list its target file or directory under one OS in `platforms.yaml`. |
-| Every machine, with small differences | Use a shared `.tmpl` file with conditions on `.chezmoi.os`. |
+- Formulae: preview `mise bootstrap packages upgrade --manager brew --dry-run`.
+  Remove the last flag to upgrade declared formulae. Homebrew can also manage them.
+- Casks: check `managed_by` in `mise bootstrap packages status --json`.
+  Use `brew upgrade --cask NAME` for Homebrew-owned casks and
+  `mise bootstrap packages upgrade brew-cask:NAME` for mise-owned casks.
+  Existing installations keep their owner. New casks default to mise ownership.
+- Runtime versions: `mise upgrade node` updates within the configured major version.
 
-### Shared file
+The [package managers](https://mise.jdx.dev/bootstrap/packages/) are built into mise.
+This repo keeps Homebrew for installing mise itself and managing existing software.
+Use `mise bootstrap --dry-run` for the full preview, including dotfiles and tools.
 
-For example, to share an existing Git config, review it for personal details
-and credentials first. This repository is public. Keep private overrides in
-an untracked file such as `~/.gitconfig.local`.
+## Where to add a file
 
-```sh
-chezmoi add ~/.gitconfig
-chezmoi source-path ~/.gitconfig
+| Scope | Source | Mapping |
+| --- | --- | --- |
+| Both systems | `shared/` | [mise/config.toml](mise/config.toml) |
+| macOS | `macos/` | [mise/config.macos.toml](mise/config.macos.toml) |
+| Linux | `linux/` | [mise/config.linux.toml](mise/config.linux.toml) |
+
+Add an explicit entry under the existing `[dotfiles]` heading in the appropriate mapping.
+For example, a shared Starship config would use:
+
+```toml
+"~/.config/starship.toml" = { source = "~/dev/dotfiles/shared/starship.toml", mode = "copy" }
 ```
 
-Here the source is `private_dot_gitconfig` because of the file permissions. No YAML change is needed.
+Only listed targets are deployed. Leave machine-specific overrides and credentials outside Git.
+Use `permissions = "0600"` for restricted files and `"0755"` for executable scripts.
+The two empty Linux placeholders preserve existing read-only `.codex` files.
 
-### Platform-specific file or directory
+## Daily workflow
 
-For example, once `~/.config/rex/init.lua` exists on a Mac, run:
-
-```sh
-chezmoi add ~/.config/rex/init.lua
-```
-
-Rex and Homebrew already have macOS entries reserved in
-[platforms.yaml](.chezmoidata/platforms.yaml). For a new app, add a path
-under the appropriate key using the same format:
-
-```yaml
-platforms:
-  darwin:
-    - .config/rex
-    - .config/homebrew
-  linux:
-    - .config/ghostty
-    - .config/hypr
-```
-
-- Use the destination path relative to your home directory, such as
-  `.config/rex`. Omit `~/` and the source prefix `dot_`.
-- A directory entry covers its contents. List a single file if its siblings
-  should stay shared.
-- Put each path under exactly one OS. Listing it under both would exclude it
-  on both systems. Keep shared paths out of the list.
-- The [ignore template](.chezmoiignore.tmpl) reads this list automatically.
-  Check the result with `chezmoi managed` and `chezmoi ignored`.
-
-### Shared file with OS-specific lines
-
-For an existing Zsh config, run `chezmoi add --template ~/.zshrc`, then
-`chezmoi edit ~/.zshrc`. In the resulting `dot_zshrc.tmpl`, keep common
-settings outside the conditional blocks.
-
-```gotemplate
-alias ll='ls -la'
-
-{{ if eq .chezmoi.os "darwin" }}
-alias copy='pbcopy'
-{{ end }}
-```
-
-Preview the rendered file with `chezmoi cat ~/.zshrc`.
-
-## Everyday workflow
-
-- Edit a managed source file with `chezmoi edit <target-path>`, then run
-  `chezmoi diff` and `chezmoi apply`.
-- Review repository changes with `chezmoi cd`, `git status --short` and
-  `git diff`. Stage the intended files, review `git diff --cached`, then
-  commit and push. Newly added files may already match your home directory
-  and produce no output from `chezmoi diff`.
-- On another machine, run `chezmoi update` to pull and apply changes. To
-  preview first, run `git -C "$(chezmoi source-path)" pull --ff-only`,
-  then `chezmoi diff` and `chezmoi apply`.
+- Edit the source in `~/dev/dotfiles`. Run `mise dot diff`, then `mise dot apply`.
+- If you edited a live file, review the difference and copy it back first, for example
+  `cp ~/.zshrc ~/dev/dotfiles/shared/zshrc`. Check for secrets before staging.
+- The mise TOML files are linked directly. Changes affect the next mise invocation.
+  Use `mise install` after changing tool versions.
+- Review `git status` and `git diff --cached` before committing. On another machine,
+  pull with `git pull --ff-only`, rerun `./setup.sh` to link new modules, review `mise dot diff` and run `mise bootstrap`.

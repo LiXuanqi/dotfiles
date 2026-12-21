@@ -1,0 +1,49 @@
+# Only deploy GUI settings on Linux machines that opt into the desktop profile.
+
+[dotfiles."~/.config/ghostty/.codex"]
+source = "~/dev/dotfiles/linux/ghostty/codex-placeholder"
+mode = "copy"
+permissions = "0444"
+variants = [{ profile = "desktop" }]
+
+[dotfiles."~/.config/ghostty/config.ghostty"]
+source = "~/dev/dotfiles/linux/ghostty/config.ghostty"
+mode = "copy"
+variants = [{ profile = "desktop" }]
+
+[dotfiles."~/.config/hypr/.codex"]
+source = "~/dev/dotfiles/linux/hypr/codex-placeholder"
+mode = "copy"
+permissions = "0444"
+variants = [{ profile = "desktop" }]
+
+[dotfiles."~/.config/hypr/hyprland.conf"]
+source = "~/dev/dotfiles/linux/hypr/hyprland.conf"
+mode = "copy"
+variants = [{ profile = "desktop" }]
+
+[dotfiles."~/.config/hypr/waybar/config.jsonc"]
+source = "~/dev/dotfiles/linux/hypr/waybar/config.jsonc"
+mode = "copy"
+variants = [{ profile = "desktop" }]
+
+[dotfiles."~/.config/hypr/waybar/power-menu.sh"]
+source = "~/dev/dotfiles/linux/hypr/waybar/power-menu.sh"
+mode = "copy"
+permissions = "0755"
+variants = [{ profile = "desktop" }]
+
+[dotfiles."~/.config/hypr/waybar/style.css"]
+source = "~/dev/dotfiles/linux/hypr/waybar/style.css"
+mode = "copy"
+variants = [{ profile = "desktop" }]
+
+[dotfiles."~/.config/hypr/wofi/config"]
+source = "~/dev/dotfiles/linux/hypr/wofi/config"
+mode = "copy"
+variants = [{ profile = "desktop" }]
+
+[dotfiles."~/.config/hypr/wofi/style.css"]
+source = "~/dev/dotfiles/linux/hypr/wofi/style.css"
+mode = "copy"
+variants = [{ profile = "desktop" }]

@@ -1,9 +1,0 @@
-# Paths are relative to the home directory. Unlisted configs are shared.
-# List each OS-specific path under exactly one platform.
-platforms:
-  darwin:
-    - .config/rex
-    - .config/homebrew
-  linux:
-    - .config/ghostty
-    - .config/hypr

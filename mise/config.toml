@@ -1,0 +1,12 @@
+[tools]
+node = "24"
+pnpm = "10"
+
+[settings]
+idiomatic_version_file_enable_tools = ["node"]
+
+[dotfiles]
+"~/.zshrc" = { source = "~/dev/dotfiles/shared/zshrc", mode = "copy" }
+"~/.zprofile" = { source = "~/dev/dotfiles/shared/zprofile", mode = "copy" }
+"~/.gitconfig" = { source = "~/dev/dotfiles/shared/gitconfig", mode = "copy", permissions = "0600" }
+"~/.atuin/config.toml" = { source = "~/dev/dotfiles/shared/atuin/config.toml", mode = "copy" }
