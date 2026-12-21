@@ -1,1 +1,4 @@
-eval "$(starship init zsh)"
+# Keep the default Zsh prompt until Starship is installed.
+if (( $+commands[starship] )); then
+    eval "$(starship init zsh)"
+fi
