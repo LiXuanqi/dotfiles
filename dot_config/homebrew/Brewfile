@@ -13,5 +13,11 @@ brew "fd"
 brew "ripgrep"
 brew "jq"
 
+# GitHub
+brew "gh"
+
+# Development
+brew "mise"
+
 # Fonts
 cask "font-jetbrains-mono-nerd-font"

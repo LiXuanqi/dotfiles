@@ -1,3 +1,9 @@
+# Load Zsh completions (including Homebrew's _gh) before fzf binds Tab.
+if (( ! $+functions[compdef] )); then
+    autoload -Uz compinit
+    compinit -i
+fi
+
 # Keep native ls available via "command ls".
 if (( $+commands[eza] )); then
     alias ls='eza --icons=auto --group-directories-first'

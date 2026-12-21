@@ -14,5 +14,7 @@
 | ripgrep | Searches file contents | `rg "TODO"` |
 | jq | Reads and formats JSON | `jq . file.json` |
 | Git | Tracks code changes | `git st` status · `git lg` history |
+| gh | GitHub CLI | `gh repo view --web` open repo · `gh pr list` list PRs |
+| mise | Manages development tool versions | `mise ls` installed · `mise current` active |
 | Homebrew | Manages packages | `brew bundle --global` install or upgrade |
 | chezmoi | Manages dotfiles | `chezmoi diff` preview · `chezmoi apply` apply |
