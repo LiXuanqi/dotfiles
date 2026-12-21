@@ -22,10 +22,14 @@
 "brew:mise" = "latest"
 "brew-cask:codex" = "latest"
 
+# Window management
+"brew-cask:nikitabobko/tap/aerospace" = "latest"
+
 # Fonts
 "brew-cask:font-jetbrains-mono-nerd-font" = "latest"
 
 [dotfiles]
+"~/.config/aerospace/aerospace.toml" = { source = "~/dev/dotfiles/macos/aerospace/aerospace.toml", mode = "copy" }
 "~/.config/rex/init.lua" = { source = "~/dev/dotfiles/macos/rex/init.lua", mode = "copy" }
 
 # Built-in keyboard only. Keep any future hidutil mappings in this same list.

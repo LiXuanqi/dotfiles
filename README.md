@@ -21,6 +21,13 @@ mise dot diff
 mise bootstrap --dry-run
 ```
 
+On macOS, mise needs Ruby 3 or newer to preview the AeroSpace tap. If the
+preview reports a Ruby error, use Homebrew's bundled Ruby for that command:
+
+```sh
+PATH="$(brew --repository)/Library/Homebrew/vendor/portable-ruby/current/bin:$PATH" mise bootstrap --dry-run
+```
+
 After reviewing the preview, run:
 
 ```sh
@@ -63,6 +70,18 @@ profile stops managing those files and leaves existing copies in place.
 For another optional [machine module](https://mise.jdx.dev/bootstrap/modules.html),
 add `mise/config.<name>.toml`, rerun `./setup.sh`, then select its name in the
 local `env` list. Keep machine choices outside Git.
+
+### AeroSpace on macOS
+
+Open AeroSpace after bootstrap and allow it under **System Settings → Privacy
+& Security → Accessibility**. The [configuration](macos/aerospace/aerospace.toml)
+enables launch at login and automatic reload after `mise dot apply`.
+Run `aerospace config --config-path` to check the active file.
+
+Hold **Control+Option** and use arrows to focus windows or digits to switch
+workspaces (0 selects 10). Add **Shift** to move the window instead.
+Use **Tab** for the previous workspace, **V** to float, **F** for fullscreen,
+**/** to change tile orientation and **−** or **=** to resize.
 
 ### Mac keyboard
 

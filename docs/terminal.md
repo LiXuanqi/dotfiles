@@ -18,3 +18,4 @@
 | Codex | Coding agent in the terminal | `codex` start · `codex resume` continue |
 | mise | Manages tools and dotfiles | `mise current` · `mise dot diff` · `mise dot apply` · `mise bootstrap` |
 | Homebrew | Mac packages | `mise bootstrap packages status` · `mise bootstrap packages apply` |
+| AeroSpace | Tiles macOS windows | **Ctrl+Option+Arrows** focus · **Ctrl+Option+0–9** switch workspace · add **Shift** to move · `aerospace reload-config` |
