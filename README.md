@@ -32,6 +32,14 @@ shell after applying the dotfiles. If the Brewfile is present, run
 If GitHub SSH is already configured, you can use `chezmoi init --ssh LiXuanqi`
 in step 2 instead. Run only one init command.
 
+### Rex font on macOS
+
+After installing the Brewfile, open Rex and run **Apply JetBrains Mono font**
+from the command palette once per Mac. If Rex was already running during
+setup, run `rex config reload` first. The [Rex action](dot_config/rex/init.lua)
+sets JetBrainsMono Nerd Font Mono to Regular at 14 pt. Rex saves the choice
+locally, so subsequent config reloads preserve any manual adjustments.
+
 ## Repository layout
 
 Run `chezmoi cd` to open a shell in the source directory (normally
@@ -47,6 +55,8 @@ Run `chezmoi cd` to open a shell in the source directory (normally
 ├── dot_zshrc                # Interactive shell
 ├── private_dot_gitconfig    # Shared Git settings
 ├── dot_config/              # ~/.config/
+│   ├── homebrew/            # macOS packages and fonts
+│   ├── rex/                 # macOS terminal actions
 │   ├── ghostty/             # Linux terminal settings
 │   └── hypr/                # Linux desktop settings
 │       ├── hyprland.conf
