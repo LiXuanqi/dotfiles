@@ -1,4 +1,29 @@
+# Fuzzy file and directory selection. Atuin takes over Ctrl-R when available.
+if (( $+commands[fzf] )); then
+    eval "$(fzf --zsh 2>/dev/null)"
+fi
+
+if (( $+commands[zoxide] )); then
+    eval "$(zoxide init zsh)"
+fi
+
+# Homebrew on macOS, system packages on Linux.
+_zsh_share="${HOMEBREW_PREFIX:-/usr}/share"
+if [[ -r "$_zsh_share/zsh-autosuggestions/zsh-autosuggestions.zsh" ]]; then
+    source "$_zsh_share/zsh-autosuggestions/zsh-autosuggestions.zsh"
+fi
+
+if (( $+commands[atuin] )); then
+    eval "$(atuin init zsh)"
+fi
+
 # Keep the default Zsh prompt until Starship is installed.
 if (( $+commands[starship] )); then
     eval "$(starship init zsh)"
 fi
+
+# Syntax highlighting must load after other widgets.
+if [[ -r "$_zsh_share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh" ]]; then
+    source "$_zsh_share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh"
+fi
+unset _zsh_share

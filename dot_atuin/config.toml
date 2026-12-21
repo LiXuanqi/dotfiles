@@ -1,0 +1,6 @@
+# Search local history with Ctrl-R. Keep normal arrow-key navigation.
+bind_ctrl_r = true
+bind_up_arrow = false
+bind_ai_resume = false
+enter_accept = false
+auto_sync = false

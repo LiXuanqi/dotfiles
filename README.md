@@ -1,5 +1,7 @@
 # Dotfiles
 
+**[Terminal cheat sheet](docs/terminal.md)** — shortcuts, history search, directory jumps, packages and Git aliases.
+
 Personal macOS and Linux configuration managed with [chezmoi](https://www.chezmoi.io/).
 **Configs are shared by default.** Check [platforms.yaml](.chezmoidata/platforms.yaml)
 to see which files and directories belong to one operating system.
@@ -23,8 +25,9 @@ to see which files and directories belong to one operating system.
    chezmoi status
    ```
 
-An empty diff means there's nothing to apply. This can happen on macOS because
-the current app configs are Linux-only. Install the applications separately.
+An empty diff means there's nothing to apply. On macOS, start a new login
+shell after applying the dotfiles. If the Brewfile is present, run
+`brew bundle --global --no-upgrade`, then `exec zsh -l` to activate the tools.
 
 If GitHub SSH is already configured, you can use `chezmoi init --ssh LiXuanqi`
 in step 2 instead. Run only one init command.
@@ -39,6 +42,10 @@ Run `chezmoi cd` to open a shell in the source directory (normally
 ├── .chezmoidata/
 │   └── platforms.yaml       # OS-specific paths, relative to $HOME
 ├── .chezmoiignore.tmpl      # Reads the platform list and skips repo docs
+├── docs/terminal.md         # Everyday commands and shortcuts
+├── dot_zprofile             # Login environment
+├── dot_zshrc                # Interactive shell
+├── private_dot_gitconfig    # Shared Git settings
 ├── dot_config/              # ~/.config/
 │   ├── ghostty/             # Linux terminal settings
 │   └── hypr/                # Linux desktop settings
@@ -71,7 +78,7 @@ chezmoi add ~/.gitconfig
 chezmoi source-path ~/.gitconfig
 ```
 
-This creates `dot_gitconfig` at the repository root. No YAML change is needed.
+Here the source is `private_dot_gitconfig` because of the file permissions. No YAML change is needed.
 
 ### Platform-specific file or directory
 

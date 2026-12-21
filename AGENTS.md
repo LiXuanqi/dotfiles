@@ -59,5 +59,9 @@ fi
 - Run `git diff --check` and review the staged diff before committing.
 - Commit and push only when requested. Use descriptive English commit
   messages and keep unrelated changes out of the commit.
+- When adding or removing a terminal tool or changing a shortcut, update
+  `docs/terminal.md`. Keep one row per tool with a short description and
+  common commands or shortcuts. Leave the last cell blank for automatic tools.
+  Check shortcuts against the active config.
 - Keep README.md current with setup steps, layout and significant design
   decisions. Keep this file focused on lasting maintenance conventions.
