@@ -1,5 +1,19 @@
+# Keep native ls available via "command ls".
+if (( $+commands[eza] )); then
+    alias ls='eza --icons=auto --group-directories-first'
+    alias ll='ls -la --git'
+    alias lt='ls --tree --level=2'
+fi
+
 # Fuzzy file and directory selection. Atuin takes over Ctrl-R when available.
 if (( $+commands[fzf] )); then
+    if (( $+commands[fd] )); then
+        FZF_CTRL_T_COMMAND='fd --hidden --exclude .git'
+        FZF_ALT_C_COMMAND='fd --type d --hidden --exclude .git'
+    fi
+    if (( $+commands[bat] )); then
+        FZF_CTRL_T_OPTS="--preview 'test -f {} && bat --color=always --paging=never --line-range=:100 -- {}'"
+    fi
     eval "$(fzf --zsh 2>/dev/null)"
 fi
 

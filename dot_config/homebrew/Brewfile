@@ -6,5 +6,12 @@ brew "atuin"
 brew "zsh-autosuggestions"
 brew "zsh-syntax-highlighting"
 
+# CLI utilities
+brew "bat"
+brew "eza"
+brew "fd"
+brew "ripgrep"
+brew "jq"
+
 # Fonts
 cask "font-jetbrains-mono-nerd-font"

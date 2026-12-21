@@ -8,6 +8,11 @@
 | zsh-autosuggestions | Suggests commands as you type | **→** accept |
 | zsh-syntax-highlighting | Highlights shell syntax | |
 | Starship | Shows directory and Git status in the prompt | |
+| eza | Lists files and directories | `ls` list · `ll` details · `lt` tree |
+| bat | Highlights file contents and previews files in fzf | `bat README.md` |
+| fd | Finds files by name | `fd readme` |
+| ripgrep | Searches file contents | `rg "TODO"` |
+| jq | Reads and formats JSON | `jq . file.json` |
 | Git | Tracks code changes | `git st` status · `git lg` history |
 | Homebrew | Manages packages | `brew bundle --global` install or upgrade |
 | chezmoi | Manages dotfiles | `chezmoi diff` preview · `chezmoi apply` apply |
