@@ -12,6 +12,9 @@ outer.top = 6
 outer.bottom = 6
 
 [mode.main.binding]
+ctrl-alt-enter = 'exec-and-forget /usr/bin/open -a Rex'
+ctrl-alt-g = 'exec-and-forget /usr/bin/open -a ChatGPT'
+
 ctrl-alt-left = 'focus left'
 ctrl-alt-down = 'focus down'
 ctrl-alt-up = 'focus up'
