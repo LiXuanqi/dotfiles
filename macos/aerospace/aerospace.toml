@@ -27,6 +27,8 @@ ctrl-alt-equal = 'resize smart +50'
 ctrl-alt-slash = 'layout tiles horizontal vertical'
 ctrl-alt-v = 'layout floating tiling'
 ctrl-alt-f = 'fullscreen'
+ctrl-alt-leftSquareBracket = 'workspace --wrap-around prev'
+ctrl-alt-rightSquareBracket = 'workspace --wrap-around next'
 ctrl-alt-tab = 'workspace-back-and-forth'
 
 ctrl-alt-1 = 'workspace 1'

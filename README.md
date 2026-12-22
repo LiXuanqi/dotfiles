@@ -80,7 +80,9 @@ Run `aerospace config --config-path` to check the active file.
 
 Hold **Control+Option** and use arrows to focus windows or digits to switch
 workspaces (0 selects 10). Add **Shift** to move the window instead.
-Use **Tab** for the previous workspace, **V** to float, **F** for fullscreen,
+With **Control+Option**, use `[` and `]` to cycle backward and forward through
+workspaces with wraparound. **Tab** returns to the last visited workspace.
+Use **Control+Option** with **V** to float, **F** for fullscreen,
 **/** to change tile orientation and **−** or **=** to resize.
 
 ### Mac keyboard
