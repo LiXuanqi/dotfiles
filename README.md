@@ -41,7 +41,8 @@ settings before retrying. Review any conflicting home files individually.
 Keep your commit email in `~/.gitconfig.local` and sign into GitHub CLI separately.
 
 On Apple Silicon, bootstrap installs missing Homebrew packages, deploys dotfiles,
-then installs Node 24 and pnpm 10. Linux skips the Mac packages. On an Intel Mac,
+then installs Node 24, pnpm 10, and stable Rust. Mise reads project Rust versions from
+`rust-toolchain.toml`. Linux skips the Mac packages. On an Intel Mac,
 install the listed formulae with Homebrew directly. Native `brew:` skips Intel
 Macs and `brew-cask:` cannot detect Intel Homebrew's /usr/local Caskroom.
 Run bootstrap from this checkout to avoid loading another project's tasks.

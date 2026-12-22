@@ -1,9 +1,10 @@
 [tools]
 node = "24"
 pnpm = "10"
+rust = "stable"
 
 [settings]
-idiomatic_version_file_enable_tools = ["node"]
+idiomatic_version_file_enable_tools = ["node", "rust"]
 
 [dotfiles]
 "~/.zshrc" = { source = "~/dev/dotfiles/shared/zshrc", mode = "copy" }

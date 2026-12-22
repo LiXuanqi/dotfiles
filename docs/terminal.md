@@ -17,6 +17,11 @@
 | gh | GitHub CLI | `gh repo view --web` open repo · `gh pr list` list PRs |
 | Codex | Coding agent in the terminal | `codex` start · `codex resume` continue |
 | mise | Manages tools and dotfiles | `mise current` · `mise dot diff` · `mise dot apply` · `mise bootstrap` |
+| rustup | Manages Rust toolchains | `rustup show active-toolchain` · `rustup component list --installed` |
+| rustc | Compiles Rust | `rustc --version` |
+| Cargo | Builds and tests Rust projects | `cargo check` · `cargo test` |
+| rustfmt | Formats Rust code | `cargo fmt` |
+| Clippy | Lints Rust code | `cargo clippy` |
 | Homebrew | Mac packages | `mise bootstrap packages status` · `mise bootstrap packages apply` |
 | OrbStack | Runs Docker on macOS | `orb start` · `orb status` · `orb stop` |
 | Docker | Manages containers and images | `docker ps` list containers · `docker compose up` start services · `docker compose down` remove services |
