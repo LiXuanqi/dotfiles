@@ -1,10 +1,11 @@
--- TODO: Once Rex supports setting font family, size, and style directly in init.lua,
--- replace this action with those settings and remove the manual step from README.md.
--- Run "Apply JetBrains Mono font" from the Rex command palette after mise bootstrap.
+-- TODO: Replace this action and the manual README step when Rex supports
+-- setting the theme and font directly in init.lua.
 rex.action {
-    name = "apply_jetbrains_mono",
-    title = "Apply JetBrains Mono font",
+    name = "apply_rex_appearance",
+    title = "Apply Rex appearance",
     run = function()
+        rex.client.queue("client.appearance.switch_mode", { mode = "dark" })
+        rex.client.queue("client.theme.change", { name = "Merino Dark" })
         rex.client.queue("client.setting.terminal.typography.font", { value = "JetBrainsMono Nerd Font Mono" })
         rex.client.queue("client.setting.terminal.typography.size", { value = 14 })
         rex.client.queue("client.setting.terminal.typography.style", { value = "Regular" })

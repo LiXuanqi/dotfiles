@@ -90,11 +90,12 @@ a one-shot LaunchAgent that runs `hidutil` at login. External keyboards are
 untouched. Keep additional built-in key remaps in the same UserKeyMapping
 list because hidutil replaces the entire list.
 
-### Rex font on macOS
+### Rex appearance on macOS
 
-After running `mise bootstrap`, run **Apply JetBrains Mono font** in the Rex
-command palette once per Mac. Run `rex config reload` first if Rex was open.
-The [Rex action](macos/rex/init.lua) selects JetBrainsMono Nerd Font Mono Regular at 14 pt.
+After `mise bootstrap`, run `rex config reload` if Rex was open. Run
+[**Apply Rex appearance**](macos/rex/init.lua) once per Mac from the Rex command
+palette. It switches Rex to dark mode, selects Merino Dark and sets the font
+to JetBrainsMono Nerd Font Mono Regular at 14 pt.
 
 ## Choosing a mise feature
 
