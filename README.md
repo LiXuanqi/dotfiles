@@ -71,6 +71,12 @@ For another optional [machine module](https://mise.jdx.dev/bootstrap/modules.htm
 add `mise/config.<name>.toml`, rerun `./setup.sh`, then select its name in the
 local `env` list. Keep machine choices outside Git.
 
+### OrbStack on macOS
+
+After bootstrap, open OrbStack and complete its first-run setup for Docker.
+Run `docker context show` to check the active context and `docker version`
+to verify that the client can reach the engine.
+
 ### AeroSpace on macOS
 
 Open AeroSpace after bootstrap and allow it under **System Settings → Privacy

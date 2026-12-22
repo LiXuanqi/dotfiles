@@ -21,6 +21,7 @@
 # Development
 "brew:mise" = "latest"
 "brew-cask:codex" = "latest"
+"brew-cask:orbstack" = "latest"
 
 # Window management
 "brew-cask:nikitabobko/tap/aerospace" = "latest"

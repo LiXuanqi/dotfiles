@@ -5,4 +5,9 @@ if [[ $OSTYPE == darwin* ]]; then
     elif [[ -x /usr/local/bin/brew ]]; then
         eval "$(/usr/local/bin/brew shellenv zsh)"
     fi
+
+    # OrbStack adds its CLI tools and Zsh completions after first launch.
+    if [[ -r "$HOME/.orbstack/shell/init.zsh" ]]; then
+        source "$HOME/.orbstack/shell/init.zsh"
+    fi
 fi

@@ -18,4 +18,6 @@
 | Codex | Coding agent in the terminal | `codex` start · `codex resume` continue |
 | mise | Manages tools and dotfiles | `mise current` · `mise dot diff` · `mise dot apply` · `mise bootstrap` |
 | Homebrew | Mac packages | `mise bootstrap packages status` · `mise bootstrap packages apply` |
+| OrbStack | Runs Docker on macOS | `orb start` · `orb status` · `orb stop` |
+| Docker | Manages containers and images | `docker ps` list containers · `docker compose up` start services · `docker compose down` remove services |
 | AeroSpace | Tiles macOS windows | Hold **Ctrl+Option** · arrows focus · digits switch workspace · add **Shift** to move · `[` previous · `]` next · **Tab** last visited |
