@@ -1,6 +1,6 @@
 # Dotfiles
 
-[Terminal cheat sheet](docs/terminal.md) · [mise dotfiles](https://mise.jdx.dev/dotfiles.html)
+[Terminal cheat sheet](docs/terminal.md) · [Emacs field guide](docs/emacs.md) · [mise dotfiles](https://mise.jdx.dev/dotfiles.html)
 
 One Git checkout manages shared Zsh, Git, Atuin and Emacs settings plus macOS apps.
 Mise copies individual files into place. Git holds the source history.
@@ -101,6 +101,9 @@ add `mise/config.<name>.toml`, rerun `./setup.sh`, then select its name in the
 `env` list in `~/.config/mise/miserc.local.toml`. Keep machine choices outside Git.
 
 ### Shared Emacs configuration
+
+See the [Emacs field guide](docs/emacs.md) for a five-minute practice session,
+package shortcuts and troubleshooting.
 
 Mise copies [the Emacs files](shared/emacs/) to `~/.config/emacs/` on both
 platforms. Emacs prefers legacy paths such as `~/.emacs` and `~/.emacs.d/`.

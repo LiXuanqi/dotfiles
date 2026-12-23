@@ -16,7 +16,7 @@
 | Git | Tracks code changes | `git st` status · `git lg` history |
 | gh | GitHub CLI | `gh repo view --web` open repo · `gh pr list` list PRs |
 | Codex | Coding agent in the terminal | `codex` start · `codex resume` continue |
-| Emacs | Edits files with Vim bindings | `emacs -nw FILE` in the terminal · `emacs -Q` without user settings · **i** insert · **Esc** normal |
+| [Emacs](emacs.md) | Edits files with Vim bindings | `emacs -nw FILE` in the terminal · `emacs -Q` without user settings · **i** insert · **Esc** normal |
 | Consult | Searches and switches buffers | **C-x b** buffers · **C-c l** lines · **C-c r** ripgrep |
 | Embark | Shows actions for the current target | **C-c a** actions |
 | Corfu | Completes text at point | **M-n** next · **M-p** previous · **RET** accept · **C-g** dismiss |
