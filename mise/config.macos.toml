@@ -1,23 +1,5 @@
 [bootstrap.packages]
 
-# Shell
-"brew:starship" = "latest"
-"brew:zoxide" = "latest"
-"brew:fzf" = "latest"
-"brew:atuin" = "latest"
-"brew:zsh-autosuggestions" = "latest"
-"brew:zsh-syntax-highlighting" = "latest"
-
-# CLI utilities
-"brew:bat" = "latest"
-"brew:eza" = "latest"
-"brew:fd" = "latest"
-"brew:ripgrep" = "latest"
-"brew:jq" = "latest"
-
-# GitHub
-"brew:gh" = "latest"
-
 # Development
 "brew:mise" = "latest"
 "brew-cask:codex" = "latest"

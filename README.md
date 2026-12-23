@@ -2,24 +2,57 @@
 
 [Terminal cheat sheet](docs/terminal.md) · [mise dotfiles](https://mise.jdx.dev/dotfiles.html)
 
-One Git checkout manages shared Zsh, Git, Atuin and Emacs settings, macOS apps and a Linux desktop.
+One Git checkout manages shared Zsh, Git, Atuin and Emacs settings plus macOS apps.
 Mise copies individual files into place. Git holds the source history.
 
 ## New machine
 
-Install Git and a recent mise with `mise dot` and `mise bootstrap` (tested with 2026.12.14).
-On macOS, install Homebrew first and run `brew install git mise`. On Linux,
-[install mise](https://mise.jdx.dev/installing-mise.html) and your preferred shell and desktop packages.
+### Omarchy
 
-Use this checkout path because the mappings refer to it. Review the files before setup.
+Omarchy includes Git and mise (`mise-bin`). Keep the bundled mise and start
+in Bash. Install Zsh if needed, then continue with [setup and preview](#setup-and-preview).
+
+```sh
+omarchy pkg add zsh
+```
+
+Mise uses pacman for shared CLI tools and skips packages already installed.
+For example, `fzf` keeps its existing installation and GitHub CLI uses the
+Arch package name `github-cli`. The Linux configuration leaves Omarchy's
+desktop and Bash settings in place.
+
+### macOS and other Linux systems
+
+Use Git and a recent mise with `mise dot` and `mise bootstrap` (tested with 2026.12.14).
+On macOS, install Homebrew first and run `brew install git mise`. On other Linux
+systems, install Git, [mise](https://mise.jdx.dev/installing-mise.html) and Zsh.
+
+### Setup and preview
+
+The mappings require this checkout path. Skip the clone if the checkout already exists.
 
 ```sh
 git clone https://github.com/LiXuanqi/dotfiles.git ~/dev/dotfiles
 cd ~/dev/dotfiles
+```
+
+Review `setup.sh` and the files in `mise/` first. The script links the shared
+config, platform modules and `miserc.toml` into `~/.config/mise`. It preserves
+local preferences and stops at conflicting files. Back up and merge any
+conflicting settings before retrying.
+
+```sh
 ./setup.sh
+mise config ls
 mise dot diff
+mise bootstrap packages status
 mise bootstrap --dry-run
 ```
+
+If mise reports an untrusted config, review the named file, run `mise trust` for
+that file and retry the interrupted command. Check the diff for existing files
+you want to keep. On Omarchy, expect the shared and Linux configs alongside
+Omarchy's system configs. The preview should show no Homebrew or desktop changes.
 
 On macOS, mise needs Ruby 3 or newer to preview the AeroSpace tap. If the
 preview reports a Ruby error, use Homebrew's bundled Ruby for that command:
@@ -28,21 +61,26 @@ preview reports a Ruby error, use Homebrew's bundled Ruby for that command:
 PATH="$(brew --repository)/Library/Homebrew/vendor/portable-ruby/current/bin:$PATH" mise bootstrap --dry-run
 ```
 
-After reviewing the preview, run:
+### Apply and start Zsh
+
+After reviewing the preview, run these commands from the checkout. On Omarchy,
+pacman may prompt for your password when installing missing packages.
 
 ```sh
 mise bootstrap
 exec zsh -l
 ```
 
-The setup script links the shared config, platform modules and `miserc.toml` into
-`~/.config/mise`. It leaves local preferences untouched and stops at conflicting files. Back up and merge local
-settings before retrying. Review any conflicting home files individually.
+`exec zsh -l` starts Zsh in the current terminal only. To make Zsh your default
+login shell on Omarchy, run `chsh -s /usr/bin/zsh`, then log out and back in.
+Check `echo "$SHELL"` in a new terminal. It should print `/usr/bin/zsh`.
+
 Keep your commit email in `~/.gitconfig.local` and sign into GitHub CLI separately.
 
-On Apple Silicon, bootstrap installs missing Homebrew packages, deploys dotfiles,
-then installs Node 24, pnpm 10, and stable Rust. Mise reads project Rust versions from
-`rust-toolchain.toml`. Linux skips the Mac packages. On an Intel Mac,
+Bootstrap installs missing CLI packages, deploys dotfiles, then installs Node 24,
+pnpm 10 and stable Rust. Mise reads project Rust versions from `rust-toolchain.toml`.
+Shared CLI packages use Homebrew on Apple Silicon and pacman on Omarchy.
+Linux skips the Mac-specific packages. On an Intel Mac,
 install the listed formulae with Homebrew directly. Native `brew:` skips Intel
 Macs and `brew-cask:` cannot detect Intel Homebrew's /usr/local Caskroom.
 Run bootstrap from this checkout to avoid loading another project's tasks.
@@ -55,22 +93,12 @@ Mise loads the shared config plus the matching OS module. This setting also
 enables platform discovery in project directories. Run `mise config ls` to
 check which files are active.
 
-Linux machines start with shared settings only. To deploy Hyprland, Waybar,
-Wofi and Ghostty on a Linux desktop, run this after setup, before bootstrap:
+Linux servers and desktops use only the shared settings. The Linux module
+has no mappings yet. Existing desktop files stay in place.
 
-```sh
-cp -n mise/miserc.local.toml.example ~/.config/mise/miserc.local.toml
-mise dot diff
-```
-
-If you already have local preferences, add `"desktop"` to the existing
-`env` list instead. The Linux module gates these files with a profile variant.
-For a one-time preview, run `mise -E desktop dot diff`. Deselecting the
-profile stops managing those files and leaves existing copies in place.
-
-For another optional [machine module](https://mise.jdx.dev/bootstrap/modules.html),
+For an optional [machine module](https://mise.jdx.dev/bootstrap/modules.html),
 add `mise/config.<name>.toml`, rerun `./setup.sh`, then select its name in the
-local `env` list. Keep machine choices outside Git.
+`env` list in `~/.config/mise/miserc.local.toml`. Keep machine choices outside Git.
 
 ### Shared Emacs configuration
 
@@ -147,10 +175,14 @@ to JetBrainsMono Nerd Font Mono Regular at 14 pt.
 
 | Goal | Where to edit | Apply |
 | --- | --- | --- |
+| Install a shared CLI tool | [config.toml](mise/config.toml) under `[bootstrap.packages]` | `mise bootstrap packages apply` |
 | Install a Mac utility, font or app | [config.macos.toml](mise/config.macos.toml) under `[bootstrap.packages]` | `mise bootstrap packages apply` |
 | Set a default runtime version | [config.toml](mise/config.toml) under `[tools]` | `mise install` |
 | Copy a config file | The relevant module under `[dotfiles]` | `mise dot apply` |
 | Run a repeatable command | Add a named task under `[tasks]` | `mise run NAME` |
+
+Use unprefixed names such as `fzf` for shared tools. When package names differ,
+use a manager override such as `gh = { names = { pacman = "github-cli" } }`.
 
 For example, to add a formula or cask, put a line like the following in the
 existing macOS package table. These are examples, not extra dependencies.
@@ -196,7 +228,7 @@ For example, a shared Starship config would use:
 
 Only listed targets are deployed. Leave machine-specific overrides and credentials outside Git.
 Use `permissions = "0600"` for restricted files and `"0755"` for executable scripts.
-The two empty Linux placeholders preserve existing read-only `.codex` files.
+Gate Linux GUI entries with `variants = [{ profile = "desktop" }]`.
 
 ## Daily workflow
 

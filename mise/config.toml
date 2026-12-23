@@ -6,6 +6,26 @@ rust = "stable"
 [settings]
 idiomatic_version_file_enable_tools = ["node", "rust"]
 
+[bootstrap.packages]
+
+# Shell
+starship = "latest"
+zoxide = "latest"
+fzf = "latest"
+atuin = "latest"
+zsh-autosuggestions = "latest"
+zsh-syntax-highlighting = "latest"
+
+# CLI utilities
+bat = "latest"
+eza = "latest"
+fd = "latest"
+ripgrep = "latest"
+jq = "latest"
+
+# GitHub
+gh = { names = { pacman = "github-cli" } }
+
 [dotfiles]
 "~/.zshrc" = { source = "~/dev/dotfiles/shared/zshrc", mode = "copy" }
 "~/.zprofile" = { source = "~/dev/dotfiles/shared/zprofile", mode = "copy" }
