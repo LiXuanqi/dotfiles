@@ -78,7 +78,7 @@ Check `echo "$SHELL"` in a new terminal. It should print `/usr/bin/zsh`.
 Keep your commit email in `~/.gitconfig.local` and sign into GitHub CLI separately.
 
 Bootstrap installs missing CLI packages, deploys dotfiles, then installs Node 24,
-pnpm 10 and stable Rust. Mise reads project Rust versions from `rust-toolchain.toml`.
+pnpm 10, stable Rust, Go and editor tools. Mise reads project Rust versions from `rust-toolchain.toml`.
 Shared CLI packages use Homebrew on Apple Silicon and pacman on Omarchy.
 Linux skips the Mac-specific packages. On an Intel Mac,
 install the listed formulae with Homebrew directly. Native `brew:` skips Intel
@@ -110,21 +110,34 @@ platforms. Emacs prefers legacy paths such as `~/.emacs` and `~/.emacs.d/`.
 Back up and move any existing configuration before switching. If the old
 directory is empty, `rmdir ~/.emacs.d` is enough.
 
-Use Emacs 30 or newer for built-in `use-package` and `which-key`. Emacs 31
-also supports Corfu popups in the terminal. Customize saves machine-local
-settings in `~/.config/emacs/custom.el`.
+Use Emacs 31 for the built-in grammar recipes and terminal completion popups.
+Customize saves machine-local settings in `~/.config/emacs/custom.el`.
 
-After `mise dot apply`, start Emacs and check `C-h v user-init-file`. Run
-`M-x package-refresh-contents`, wait for it to finish, then run
-`M-x package-install-selected-packages` and restart Emacs. This installs
-the [selected packages](shared/emacs/lisp/init-core.el) from GNU and NonGNU
-ELPA. Startup skips missing packages and never installs them.
+1. After `mise dot apply`, start Emacs and check `C-h v user-init-file`.
+2. Run `M-x package-refresh-contents`, wait for it to finish, then run
+   `M-x package-install-selected-packages`. The [inventory](shared/emacs/lisp/init-core.el)
+   prefers GNU and NonGNU ELPA, with MELPA for additional packages. Magit
+   uses MELPA because Magit Delta requires a date-based version.
+3. Run `M-x dot-install-grammars` with Git and a C/C++ compiler available.
+   Restart Emacs. Startup does not install packages or grammars.
 
-Evil provides Vim editing. Pause after a prefix such as `C-c` for which-key.
-Vertico, Orderless and Marginalia handle minibuffer completion. Consult adds
-search and navigation, and Embark provides actions on results. In Insert
-mode, Corfu shows suggestions after two characters. Cape adds file and word
-completion when the major mode has no match.
+In Evil Normal mode, press **Space** and pause for the [command groups](docs/terminal.md#emacs).
+Markdown and Org use soft wrapping and centered text. Denote creates Org
+notes in `~/notes/` by default. Change `denote-directory` with
+Customize to keep notes elsewhere. Notes, image attachments, packages and
+compiled grammars stay outside this repository.
+
+Eglot and Apheleia run on request. For Rust, run
+`rustup component add rust-analyzer` for each toolchain you use. TypeScript
+uses a project's own `tsserver` when available and mise's TypeScript 6
+otherwise. Forge needs separate authentication for remote pull requests.
+Keep credentials outside the checkout.
+
+On Linux, install Pandoc, ripgrep, delta, Ruff and gopls as needed. Jinx uses
+Enchant 2 development files, pkg-config and a dictionary. Aspell is the
+fallback on Macs where Emacs Plus and Enchant bundle conflicting GIO
+libraries. Org clipboard images use pngpaste on macOS and wl-paste or
+xclip on Linux.
 
 ### Emacs Plus on Apple Silicon
 

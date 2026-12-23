@@ -1,0 +1,12 @@
+;; -*- mode: lisp-data; -*-
+
+markdown-mode
+(code "```" (p "Language: ") n p n "```")
+(link "[" p "](" p ")")
+
+org-mode
+(src "#+begin_src " (p "Language: ") n p n "#+end_src")
+(todo "* TODO " p)
+
+prog-mode
+(todo (s comment-start) "TODO: " p (s comment-end))

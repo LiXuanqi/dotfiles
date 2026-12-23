@@ -1,5 +1,15 @@
 [bootstrap.packages]
 
+# Emacs writing, diff and language tools
+"brew:aspell" = "latest"
+"brew:enchant" = "latest"
+"brew:pkgconf" = "latest"
+"brew:pandoc" = "latest"
+"brew:pngpaste" = "latest"
+"brew:git-delta" = "latest"
+"brew:gopls" = "latest"
+"brew:ruff" = "latest"
+
 # Development
 "brew:mise" = "latest"
 "brew-cask:codex" = "latest"
@@ -16,6 +26,7 @@
 "brew-cask:font-jetbrains-mono-nerd-font" = "latest"
 
 [dotfiles]
+"~/.config/emacs/lisp/init-macos.el" = { source = "~/dev/dotfiles/macos/emacs/init-macos.el", mode = "copy" }
 "~/.config/aerospace/aerospace.toml" = { source = "~/dev/dotfiles/macos/aerospace/aerospace.toml", mode = "copy" }
 "~/.config/rex/init.lua" = { source = "~/dev/dotfiles/macos/rex/init.lua", mode = "copy" }
 

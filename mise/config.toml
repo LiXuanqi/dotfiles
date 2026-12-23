@@ -2,6 +2,12 @@
 node = "24"
 pnpm = "10"
 rust = "stable"
+go = "1"
+"npm:pyright" = "latest"
+# typescript-language-server uses the JavaScript tsserver shipped through TS 6.
+"npm:typescript" = "6"
+"npm:typescript-language-server" = "latest"
+"npm:prettier" = "latest"
 
 [settings]
 idiomatic_version_file_enable_tools = ["node", "rust"]
@@ -36,3 +42,13 @@ gh = { names = { pacman = "github-cli" } }
 "~/.config/emacs/lisp/init-core.el" = { source = "~/dev/dotfiles/shared/emacs/lisp/init-core.el", mode = "copy" }
 "~/.config/emacs/lisp/init-minibuffer.el" = { source = "~/dev/dotfiles/shared/emacs/lisp/init-minibuffer.el", mode = "copy" }
 "~/.config/emacs/lisp/init-completion.el" = { source = "~/dev/dotfiles/shared/emacs/lisp/init-completion.el", mode = "copy" }
+"~/.config/emacs/lisp/init-ui.el" = { source = "~/dev/dotfiles/shared/emacs/lisp/init-ui.el", mode = "copy" }
+"~/.config/emacs/lisp/init-editing.el" = { source = "~/dev/dotfiles/shared/emacs/lisp/init-editing.el", mode = "copy" }
+"~/.config/emacs/lisp/init-writing.el" = { source = "~/dev/dotfiles/shared/emacs/lisp/init-writing.el", mode = "copy" }
+"~/.config/emacs/lisp/init-markdown.el" = { source = "~/dev/dotfiles/shared/emacs/lisp/init-markdown.el", mode = "copy" }
+"~/.config/emacs/lisp/init-org.el" = { source = "~/dev/dotfiles/shared/emacs/lisp/init-org.el", mode = "copy" }
+"~/.config/emacs/lisp/init-notes.el" = { source = "~/dev/dotfiles/shared/emacs/lisp/init-notes.el", mode = "copy" }
+"~/.config/emacs/lisp/init-git.el" = { source = "~/dev/dotfiles/shared/emacs/lisp/init-git.el", mode = "copy" }
+"~/.config/emacs/lisp/init-programming.el" = { source = "~/dev/dotfiles/shared/emacs/lisp/init-programming.el", mode = "copy" }
+"~/.config/emacs/lisp/init-keybindings.el" = { source = "~/dev/dotfiles/shared/emacs/lisp/init-keybindings.el", mode = "copy" }
+"~/.config/emacs/templates" = { source = "~/dev/dotfiles/shared/emacs/templates", mode = "copy" }
