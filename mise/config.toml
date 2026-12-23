@@ -11,3 +11,6 @@ idiomatic_version_file_enable_tools = ["node", "rust"]
 "~/.zprofile" = { source = "~/dev/dotfiles/shared/zprofile", mode = "copy" }
 "~/.gitconfig" = { source = "~/dev/dotfiles/shared/gitconfig", mode = "copy", permissions = "0600" }
 "~/.atuin/config.toml" = { source = "~/dev/dotfiles/shared/atuin/config.toml", mode = "copy" }
+"~/.config/emacs/early-init.el" = { source = "~/dev/dotfiles/shared/emacs/early-init.el", mode = "copy" }
+"~/.config/emacs/init.el" = { source = "~/dev/dotfiles/shared/emacs/init.el", mode = "copy" }
+"~/.config/emacs/lisp/init-core.el" = { source = "~/dev/dotfiles/shared/emacs/lisp/init-core.el", mode = "copy" }

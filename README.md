@@ -2,7 +2,7 @@
 
 [Terminal cheat sheet](docs/terminal.md) · [mise dotfiles](https://mise.jdx.dev/dotfiles.html)
 
-One Git checkout manages shared Zsh, Git and Atuin settings, macOS apps and a Linux desktop.
+One Git checkout manages shared Zsh, Git, Atuin and Emacs settings, macOS apps and a Linux desktop.
 Mise copies individual files into place. Git holds the source history.
 
 ## New machine
@@ -71,6 +71,17 @@ profile stops managing those files and leaves existing copies in place.
 For another optional [machine module](https://mise.jdx.dev/bootstrap/modules.html),
 add `mise/config.<name>.toml`, rerun `./setup.sh`, then select its name in the
 local `env` list. Keep machine choices outside Git.
+
+### Shared Emacs configuration
+
+Mise copies [the Emacs files](shared/emacs/) to `~/.config/emacs/` on both
+platforms. Emacs prefers legacy paths such as `~/.emacs` and `~/.emacs.d/`.
+Back up and move any existing configuration before switching. If the old
+directory is empty, `rmdir ~/.emacs.d` is enough.
+
+Use Emacs 29 or newer for built-in `package.el` and `use-package`. Startup
+does not install packages. Customize saves machine-local settings in
+`~/.config/emacs/custom.el`. Check `C-h v user-init-file` to see the active config.
 
 ### Emacs Plus on Apple Silicon
 
