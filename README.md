@@ -72,6 +72,20 @@ For another optional [machine module](https://mise.jdx.dev/bootstrap/modules.htm
 add `mise/config.<name>.toml`, rerun `./setup.sh`, then select its name in the
 local `env` list. Keep machine choices outside Git.
 
+### Emacs Plus on Apple Silicon
+
+Install the stable build with Homebrew. Mise 2026.12.14 cannot evaluate
+`version.sub` in the cask, so the declaration is gated behind the
+`emacs-plus` profile and normal bootstrap skips it.
+
+```sh
+brew trust --cask d12frosted/emacs-plus/emacs-plus-app
+brew install --cask d12frosted/emacs-plus/emacs-plus-app
+```
+
+After a mise update, test compatibility with
+`mise -E emacs-plus bootstrap packages apply --dry-run` before removing the gate.
+
 ### OrbStack on macOS
 
 After bootstrap, open OrbStack and complete its first-run setup for Docker.

@@ -16,6 +16,7 @@
 | Git | Tracks code changes | `git st` status · `git lg` history |
 | gh | GitHub CLI | `gh repo view --web` open repo · `gh pr list` list PRs |
 | Codex | Coding agent in the terminal | `codex` start · `codex resume` continue |
+| Emacs Plus | Edits files on macOS | `emacs -nw FILE` in the terminal · `emacs -Q` without user settings |
 | mise | Manages tools and dotfiles | `mise current` · `mise dot diff` · `mise dot apply` · `mise bootstrap` |
 | rustup | Manages Rust toolchains | `rustup show active-toolchain` · `rustup component list --installed` |
 | rustc | Compiles Rust | `rustc --version` |

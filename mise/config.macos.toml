@@ -21,6 +21,10 @@
 # Development
 "brew:mise" = "latest"
 "brew-cask:codex" = "latest"
+# TODO: Enable Emacs Plus in default bootstrap once mise supports Version#sub.
+# Verify with `mise -E emacs-plus bootstrap packages apply --dry-run` before
+# removing the env filter and updating the Homebrew instructions in README.md.
+"brew-cask:d12frosted/emacs-plus/emacs-plus-app" = { version = "latest", env = "emacs-plus" }
 "brew-cask:orbstack" = "latest"
 
 # Window management
