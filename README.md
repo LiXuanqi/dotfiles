@@ -79,9 +79,21 @@ platforms. Emacs prefers legacy paths such as `~/.emacs` and `~/.emacs.d/`.
 Back up and move any existing configuration before switching. If the old
 directory is empty, `rmdir ~/.emacs.d` is enough.
 
-Use Emacs 29 or newer for built-in `package.el` and `use-package`. Startup
-does not install packages. Customize saves machine-local settings in
-`~/.config/emacs/custom.el`. Check `C-h v user-init-file` to see the active config.
+Use Emacs 30 or newer for built-in `use-package` and `which-key`. Emacs 31
+also supports Corfu popups in the terminal. Customize saves machine-local
+settings in `~/.config/emacs/custom.el`.
+
+After `mise dot apply`, start Emacs and check `C-h v user-init-file`. Run
+`M-x package-refresh-contents`, wait for it to finish, then run
+`M-x package-install-selected-packages` and restart Emacs. This installs
+the [selected packages](shared/emacs/lisp/init-core.el) from GNU and NonGNU
+ELPA. Startup skips missing packages and never installs them.
+
+Evil provides Vim editing. Pause after a prefix such as `C-c` for which-key.
+Vertico, Orderless and Marginalia handle minibuffer completion. Consult adds
+search and navigation, and Embark provides actions on results. In Insert
+mode, Corfu shows suggestions after two characters. Cape adds file and word
+completion when the major mode has no match.
 
 ### Emacs Plus on Apple Silicon
 

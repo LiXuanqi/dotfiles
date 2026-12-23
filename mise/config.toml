@@ -14,3 +14,5 @@ idiomatic_version_file_enable_tools = ["node", "rust"]
 "~/.config/emacs/early-init.el" = { source = "~/dev/dotfiles/shared/emacs/early-init.el", mode = "copy" }
 "~/.config/emacs/init.el" = { source = "~/dev/dotfiles/shared/emacs/init.el", mode = "copy" }
 "~/.config/emacs/lisp/init-core.el" = { source = "~/dev/dotfiles/shared/emacs/lisp/init-core.el", mode = "copy" }
+"~/.config/emacs/lisp/init-minibuffer.el" = { source = "~/dev/dotfiles/shared/emacs/lisp/init-minibuffer.el", mode = "copy" }
+"~/.config/emacs/lisp/init-completion.el" = { source = "~/dev/dotfiles/shared/emacs/lisp/init-completion.el", mode = "copy" }
