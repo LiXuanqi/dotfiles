@@ -59,10 +59,11 @@ type a space normally. **M-x** runs a command by name.
 | Evil Commentary | Toggles comments | **gcc** line · **gc** selection |
 | Evil Matchit | Jumps between paired constructs | **%** |
 | Evil Visualstar | Searches for selected text | **\*** forward · **#** backward |
-| Modus | Follows macOS appearance in Emacs Plus | |
+| Doom Themes | Starts with the dark Doom One theme | **SPC t t** preview · **RET** select · **C-g** cancel |
+| Doom Modeline | Shows editing state, file details and the word count in Markdown and Org | |
 | Fontaine | Changes font size in graphical Emacs | **SPC t f** regular or large |
 | Mixed Pitch | Uses proportional prose and fixed-width code | |
-| Minions | Shortens the mode line | |
+| Minions | Shortens the mode line when Doom Modeline is unavailable | |
 | Visual Fill Column | Centers wrapped prose at 84 columns | |
 | Olivetti | Narrows the writing area to 70 columns | **SPC t z** toggle focus |
 | Markdown | Edits posts and GitHub READMEs | **SPC w m** markup · **SPC w i** images · **SPC w p** preview via Pandoc |

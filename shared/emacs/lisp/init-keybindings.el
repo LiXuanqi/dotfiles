@@ -20,6 +20,7 @@
                     ("i" markdown-toggle-inline-images)
                     ("g" writegood-mode) ("t" tempel-insert))
                    ("t" "toggle" ("z" dot-focus) ("f" fontaine-set-preset)
+                    ("t" consult-theme)
                     ("l" display-line-numbers-mode))
                    ("c" "code" ("l" eglot) ("d" xref-find-definitions)
                     ("r" xref-find-references) ("z" treesit-fold-toggle)

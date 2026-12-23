@@ -1,16 +1,7 @@
 ;;; init-ui.el --- Appearance and type -*- lexical-binding: t; -*-
 
-(defun dot-theme (appearance)
-  "Match the Modus theme to APPEARANCE."
-  (let ((theme (if (eq appearance 'dark) 'modus-vivendi 'modus-operandi)))
-    (unless (custom-theme-enabled-p theme)
-      (mapc #'disable-theme '(modus-operandi modus-vivendi))
-      (load-theme theme t))))
-
-(dot-theme (or (and (display-graphic-p) (bound-and-true-p ns-system-appearance))
-               (frame-parameter nil 'background-mode)))
-(when (boundp 'ns-system-appearance-change-functions)
-  (add-hook 'ns-system-appearance-change-functions #'dot-theme))
+;; Keep a dark theme even before the first package install.
+(load-theme (if (locate-library "doom-themes") 'doom-one 'modus-vivendi) t)
 
 (use-package fontaine
   :if (and (display-graphic-p) (locate-library "fontaine"))
@@ -25,8 +16,22 @@
                :variable-pitch-family ,prose :variable-pitch-height 1.15))))
   (fontaine-set-preset 'regular))
 
+(use-package doom-modeline
+  :if (locate-library "doom-modeline")
+  :init
+  (setq nerd-icons-font-family "JetBrainsMono Nerd Font")
+  :custom
+  (doom-modeline-icon (and (display-graphic-p)
+                           (member nerd-icons-font-family (font-family-list)) t))
+  (doom-modeline-height 30)
+  (doom-modeline-bar-width 3)
+  (doom-modeline-buffer-encoding nil)
+  (doom-modeline-env-version nil)
+  (doom-modeline-enable-word-count t)
+  :config (doom-modeline-mode 1))
+
 (use-package minions
-  :if (locate-library "minions")
+  :if (and (not (bound-and-true-p doom-modeline-mode)) (locate-library "minions"))
   :config (minions-mode 1))
 
 (provide 'init-ui)

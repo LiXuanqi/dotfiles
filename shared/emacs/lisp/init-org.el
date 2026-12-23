@@ -6,7 +6,12 @@
   (org-hide-emphasis-markers t)
   (org-pretty-entities t)
   (org-startup-indented t)
-  (org-startup-with-inline-images t))
+  (org-startup-with-inline-images t)
+  :custom-face
+  (org-document-title ((t (:height 1.55 :weight bold))))
+  (org-level-1 ((t (:height 1.35 :weight bold))))
+  (org-level-2 ((t (:height 1.18 :weight bold))))
+  (org-level-3 ((t (:height 1.08 :weight bold)))))
 
 (use-package org-download
   :if (locate-library "org-download")

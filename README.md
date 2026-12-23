@@ -122,6 +122,9 @@ Customize saves machine-local settings in `~/.config/emacs/custom.el`.
    Restart Emacs. Startup does not install packages or grammars.
 
 In Evil Normal mode, press **Space** and pause for the [command groups](docs/terminal.md#emacs).
+Emacs starts with Doom One regardless of system appearance. Press
+**SPC t t** to preview other themes for this session. Before installing
+Doom Themes, Emacs uses the built-in dark theme Modus Vivendi.
 Markdown and Org use soft wrapping and centered text. Denote creates Org
 notes in `~/notes/` by default. Change `denote-directory` with
 Customize to keep notes elsewhere. Notes, image attachments, packages and

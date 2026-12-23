@@ -25,6 +25,7 @@
       package-pinned-packages '((magit . "melpa"))
       package-selected-packages
       '(apheleia cape consult consult-denote corfu dash denote diff-hl
+        doom-modeline doom-themes
         embark embark-consult evil evil-collection evil-commentary evil-matchit
         evil-surround evil-visualstar fontaine forge git-timemachine jinx
         magit magit-delta marginalia markdown-mode minions mixed-pitch
