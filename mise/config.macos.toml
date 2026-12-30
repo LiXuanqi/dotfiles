@@ -27,6 +27,7 @@
 "brew-cask:font-jetbrains-mono-nerd-font" = "latest"
 
 [dotfiles]
+"~/.config/keydex/catalog.json" = { source = "~/dev/dotfiles/macos/keydex/catalog.json", mode = "copy" }
 "~/.config/emacs/lisp/init-macos.el" = { source = "~/dev/dotfiles/macos/emacs/init-macos.el", mode = "copy" }
 "~/.config/aerospace/aerospace.toml" = { source = "~/dev/dotfiles/macos/aerospace/aerospace.toml", mode = "copy" }
 "~/.config/rex/init.lua" = { source = "~/dev/dotfiles/macos/rex/init.lua", mode = "copy" }

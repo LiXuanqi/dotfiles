@@ -28,6 +28,7 @@ outer.bottom = 6
 ctrl-alt-b = ['workspace 3', 'exec-and-forget /usr/bin/open -a "Google Chrome"']
 ctrl-alt-a = ['workspace 4', 'exec-and-forget /usr/bin/open -a ChatGPT']
 ctrl-alt-enter = ['workspace 5', 'exec-and-forget /usr/bin/open -a Rex']
+ctrl-alt-k = 'exec-and-forget test -x "$HOME/.local/bin/keydex" && "$HOME/.local/bin/keydex" show "$HOME/.config/keydex/catalog.json"'
 
 ctrl-alt-left = 'focus left'
 ctrl-alt-down = 'focus down'

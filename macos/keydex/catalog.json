@@ -1,0 +1,588 @@
+{
+  "schema_version": 1,
+  "bindings": [
+    {
+      "app": "aerospace",
+      "scope": "global",
+      "keys": [
+        "ctrl+alt+0"
+      ],
+      "description": "Switch to workspace 10",
+      "sources": [
+        "aerospace"
+      ]
+    },
+    {
+      "app": "aerospace",
+      "scope": "global",
+      "keys": [
+        "ctrl+alt+1"
+      ],
+      "description": "Switch to workspace 1",
+      "sources": [
+        "aerospace"
+      ]
+    },
+    {
+      "app": "aerospace",
+      "scope": "global",
+      "keys": [
+        "ctrl+alt+2"
+      ],
+      "description": "Switch to workspace 2",
+      "sources": [
+        "aerospace"
+      ]
+    },
+    {
+      "app": "aerospace",
+      "scope": "global",
+      "keys": [
+        "ctrl+alt+3"
+      ],
+      "description": "Switch to workspace 3",
+      "sources": [
+        "aerospace"
+      ]
+    },
+    {
+      "app": "aerospace",
+      "scope": "global",
+      "keys": [
+        "ctrl+alt+4"
+      ],
+      "description": "Switch to workspace 4",
+      "sources": [
+        "aerospace"
+      ]
+    },
+    {
+      "app": "aerospace",
+      "scope": "global",
+      "keys": [
+        "ctrl+alt+5"
+      ],
+      "description": "Switch to workspace 5",
+      "sources": [
+        "aerospace"
+      ]
+    },
+    {
+      "app": "aerospace",
+      "scope": "global",
+      "keys": [
+        "ctrl+alt+6"
+      ],
+      "description": "Switch to workspace 6",
+      "sources": [
+        "aerospace"
+      ]
+    },
+    {
+      "app": "aerospace",
+      "scope": "global",
+      "keys": [
+        "ctrl+alt+7"
+      ],
+      "description": "Switch to workspace 7",
+      "sources": [
+        "aerospace"
+      ]
+    },
+    {
+      "app": "aerospace",
+      "scope": "global",
+      "keys": [
+        "ctrl+alt+8"
+      ],
+      "description": "Switch to workspace 8",
+      "sources": [
+        "aerospace"
+      ]
+    },
+    {
+      "app": "aerospace",
+      "scope": "global",
+      "keys": [
+        "ctrl+alt+9"
+      ],
+      "description": "Switch to workspace 9",
+      "sources": [
+        "aerospace"
+      ]
+    },
+    {
+      "app": "aerospace",
+      "scope": "global",
+      "keys": [
+        "ctrl+alt+a"
+      ],
+      "description": "Open or focus ChatGPT on workspace 4",
+      "sources": [
+        "aerospace"
+      ]
+    },
+    {
+      "app": "aerospace",
+      "scope": "global",
+      "keys": [
+        "ctrl+alt+b"
+      ],
+      "description": "Open or focus Google Chrome on workspace 3",
+      "sources": [
+        "aerospace"
+      ]
+    },
+    {
+      "app": "aerospace",
+      "scope": "global",
+      "keys": [
+        "ctrl+alt+cmd+shift+0"
+      ],
+      "description": "Send window to workspace 10",
+      "sources": [
+        "aerospace"
+      ]
+    },
+    {
+      "app": "aerospace",
+      "scope": "global",
+      "keys": [
+        "ctrl+alt+cmd+shift+1"
+      ],
+      "description": "Send window to workspace 1",
+      "sources": [
+        "aerospace"
+      ]
+    },
+    {
+      "app": "aerospace",
+      "scope": "global",
+      "keys": [
+        "ctrl+alt+cmd+shift+2"
+      ],
+      "description": "Send window to workspace 2",
+      "sources": [
+        "aerospace"
+      ]
+    },
+    {
+      "app": "aerospace",
+      "scope": "global",
+      "keys": [
+        "ctrl+alt+cmd+shift+3"
+      ],
+      "description": "Send window to workspace 3",
+      "sources": [
+        "aerospace"
+      ]
+    },
+    {
+      "app": "aerospace",
+      "scope": "global",
+      "keys": [
+        "ctrl+alt+cmd+shift+4"
+      ],
+      "description": "Send window to workspace 4",
+      "sources": [
+        "aerospace"
+      ]
+    },
+    {
+      "app": "aerospace",
+      "scope": "global",
+      "keys": [
+        "ctrl+alt+cmd+shift+5"
+      ],
+      "description": "Send window to workspace 5",
+      "sources": [
+        "aerospace"
+      ]
+    },
+    {
+      "app": "aerospace",
+      "scope": "global",
+      "keys": [
+        "ctrl+alt+cmd+shift+6"
+      ],
+      "description": "Send window to workspace 6",
+      "sources": [
+        "aerospace"
+      ]
+    },
+    {
+      "app": "aerospace",
+      "scope": "global",
+      "keys": [
+        "ctrl+alt+cmd+shift+7"
+      ],
+      "description": "Send window to workspace 7",
+      "sources": [
+        "aerospace"
+      ]
+    },
+    {
+      "app": "aerospace",
+      "scope": "global",
+      "keys": [
+        "ctrl+alt+cmd+shift+8"
+      ],
+      "description": "Send window to workspace 8",
+      "sources": [
+        "aerospace"
+      ]
+    },
+    {
+      "app": "aerospace",
+      "scope": "global",
+      "keys": [
+        "ctrl+alt+cmd+shift+9"
+      ],
+      "description": "Send window to workspace 9",
+      "sources": [
+        "aerospace"
+      ]
+    },
+    {
+      "app": "aerospace",
+      "scope": "global",
+      "keys": [
+        "ctrl+alt+cmd+tab"
+      ],
+      "description": "Return to last workspace",
+      "sources": [
+        "aerospace"
+      ]
+    },
+    {
+      "app": "aerospace",
+      "scope": "global",
+      "keys": [
+        "ctrl+alt+down"
+      ],
+      "description": "Focus down",
+      "sources": [
+        "aerospace"
+      ]
+    },
+    {
+      "app": "aerospace",
+      "scope": "global",
+      "keys": [
+        "ctrl+alt+enter"
+      ],
+      "description": "Open or focus Rex on workspace 5",
+      "sources": [
+        "aerospace"
+      ]
+    },
+    {
+      "app": "aerospace",
+      "scope": "global",
+      "keys": [
+        "ctrl+alt+equal"
+      ],
+      "description": "Increase window width by 100",
+      "sources": [
+        "aerospace"
+      ]
+    },
+    {
+      "app": "aerospace",
+      "scope": "global",
+      "keys": [
+        "ctrl+alt+f"
+      ],
+      "description": "Toggle fullscreen",
+      "sources": [
+        "aerospace"
+      ]
+    },
+    {
+      "app": "aerospace",
+      "scope": "global",
+      "keys": [
+        "ctrl+alt+j"
+      ],
+      "description": "Rotate split",
+      "sources": [
+        "aerospace"
+      ]
+    },
+    {
+      "app": "aerospace",
+      "scope": "global",
+      "keys": [
+        "ctrl+alt+k"
+      ],
+      "description": "Open Keydex shortcut palette",
+      "sources": [
+        "aerospace"
+      ]
+    },
+    {
+      "app": "aerospace",
+      "scope": "global",
+      "keys": [
+        "ctrl+alt+left"
+      ],
+      "description": "Focus left",
+      "sources": [
+        "aerospace"
+      ]
+    },
+    {
+      "app": "aerospace",
+      "scope": "global",
+      "keys": [
+        "ctrl+alt+minus"
+      ],
+      "description": "Decrease window width by 100",
+      "sources": [
+        "aerospace"
+      ]
+    },
+    {
+      "app": "aerospace",
+      "scope": "global",
+      "keys": [
+        "ctrl+alt+right"
+      ],
+      "description": "Focus right",
+      "sources": [
+        "aerospace"
+      ]
+    },
+    {
+      "app": "aerospace",
+      "scope": "global",
+      "keys": [
+        "ctrl+alt+shift+0"
+      ],
+      "description": "Move to workspace 10 and follow",
+      "sources": [
+        "aerospace"
+      ]
+    },
+    {
+      "app": "aerospace",
+      "scope": "global",
+      "keys": [
+        "ctrl+alt+shift+1"
+      ],
+      "description": "Move to workspace 1 and follow",
+      "sources": [
+        "aerospace"
+      ]
+    },
+    {
+      "app": "aerospace",
+      "scope": "global",
+      "keys": [
+        "ctrl+alt+shift+2"
+      ],
+      "description": "Move to workspace 2 and follow",
+      "sources": [
+        "aerospace"
+      ]
+    },
+    {
+      "app": "aerospace",
+      "scope": "global",
+      "keys": [
+        "ctrl+alt+shift+3"
+      ],
+      "description": "Move to workspace 3 and follow",
+      "sources": [
+        "aerospace"
+      ]
+    },
+    {
+      "app": "aerospace",
+      "scope": "global",
+      "keys": [
+        "ctrl+alt+shift+4"
+      ],
+      "description": "Move to workspace 4 and follow",
+      "sources": [
+        "aerospace"
+      ]
+    },
+    {
+      "app": "aerospace",
+      "scope": "global",
+      "keys": [
+        "ctrl+alt+shift+5"
+      ],
+      "description": "Move to workspace 5 and follow",
+      "sources": [
+        "aerospace"
+      ]
+    },
+    {
+      "app": "aerospace",
+      "scope": "global",
+      "keys": [
+        "ctrl+alt+shift+6"
+      ],
+      "description": "Move to workspace 6 and follow",
+      "sources": [
+        "aerospace"
+      ]
+    },
+    {
+      "app": "aerospace",
+      "scope": "global",
+      "keys": [
+        "ctrl+alt+shift+7"
+      ],
+      "description": "Move to workspace 7 and follow",
+      "sources": [
+        "aerospace"
+      ]
+    },
+    {
+      "app": "aerospace",
+      "scope": "global",
+      "keys": [
+        "ctrl+alt+shift+8"
+      ],
+      "description": "Move to workspace 8 and follow",
+      "sources": [
+        "aerospace"
+      ]
+    },
+    {
+      "app": "aerospace",
+      "scope": "global",
+      "keys": [
+        "ctrl+alt+shift+9"
+      ],
+      "description": "Move to workspace 9 and follow",
+      "sources": [
+        "aerospace"
+      ]
+    },
+    {
+      "app": "aerospace",
+      "scope": "global",
+      "keys": [
+        "ctrl+alt+shift+down"
+      ],
+      "description": "Move window down",
+      "sources": [
+        "aerospace"
+      ]
+    },
+    {
+      "app": "aerospace",
+      "scope": "global",
+      "keys": [
+        "ctrl+alt+shift+equal"
+      ],
+      "description": "Increase window height by 100",
+      "sources": [
+        "aerospace"
+      ]
+    },
+    {
+      "app": "aerospace",
+      "scope": "global",
+      "keys": [
+        "ctrl+alt+shift+left"
+      ],
+      "description": "Move window left",
+      "sources": [
+        "aerospace"
+      ]
+    },
+    {
+      "app": "aerospace",
+      "scope": "global",
+      "keys": [
+        "ctrl+alt+shift+minus"
+      ],
+      "description": "Decrease window height by 100",
+      "sources": [
+        "aerospace"
+      ]
+    },
+    {
+      "app": "aerospace",
+      "scope": "global",
+      "keys": [
+        "ctrl+alt+shift+right"
+      ],
+      "description": "Move window right",
+      "sources": [
+        "aerospace"
+      ]
+    },
+    {
+      "app": "aerospace",
+      "scope": "global",
+      "keys": [
+        "ctrl+alt+shift+tab"
+      ],
+      "description": "Previous workspace",
+      "sources": [
+        "aerospace"
+      ]
+    },
+    {
+      "app": "aerospace",
+      "scope": "global",
+      "keys": [
+        "ctrl+alt+shift+up"
+      ],
+      "description": "Move window up",
+      "sources": [
+        "aerospace"
+      ]
+    },
+    {
+      "app": "aerospace",
+      "scope": "global",
+      "keys": [
+        "ctrl+alt+t"
+      ],
+      "description": "Toggle floating",
+      "sources": [
+        "aerospace"
+      ]
+    },
+    {
+      "app": "aerospace",
+      "scope": "global",
+      "keys": [
+        "ctrl+alt+tab"
+      ],
+      "description": "Next workspace",
+      "sources": [
+        "aerospace"
+      ]
+    },
+    {
+      "app": "aerospace",
+      "scope": "global",
+      "keys": [
+        "ctrl+alt+up"
+      ],
+      "description": "Focus up",
+      "sources": [
+        "aerospace"
+      ]
+    },
+    {
+      "app": "aerospace",
+      "scope": "global",
+      "keys": [
+        "ctrl+alt+w"
+      ],
+      "description": "Close window",
+      "sources": [
+        "aerospace"
+      ]
+    }
+  ]
+}

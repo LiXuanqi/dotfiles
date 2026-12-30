@@ -175,6 +175,17 @@ Each shortcut switches to the assigned workspace and opens or focuses the app.
 New windows go to the same workspace and focus follows them. Workspaces **1**
 and **2** stay unassigned. You can move windows elsewhere after they open.
 
+**Caps Lock+K** opens the optional Keydex palette. Type an app, action or key,
+use the arrow keys to browse, and press Escape to dismiss it. To install the
+local Rust project and refresh the catalog after changing shortcuts, run
+these commands from the dotfiles checkout.
+
+```sh
+cargo install --locked --path ~/dev/keydex --root ~/.local
+~/.local/bin/keydex build --aerospace macos/aerospace/aerospace.toml --output macos/keydex/catalog.json
+mise dot apply ~/.config/keydex/catalog.json ~/.config/aerospace/aerospace.toml
+```
+
 The [shortcuts](docs/terminal.md) follow Omarchy where possible. Use
 **Control+Option** as Super on any keyboard. **Super+Shift+digit** moves the
 window and follows it (0 selects workspace 10). Since Super already uses
