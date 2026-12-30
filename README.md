@@ -169,19 +169,26 @@ Open AeroSpace after bootstrap and allow it under **System Settings → Privacy
 enables launch at login and automatic reload after `mise dot apply`.
 Run `aerospace config --config-path` to check the active file.
 
-Hold **Control+Option** and use arrows to focus windows or digits to switch
-workspaces (0 selects 10). Add **Shift** to move the window instead.
-With **Control+Option**, use `[` and `]` to cycle backward and forward through
-workspaces with wraparound. **Tab** returns to the last visited workspace.
-Use **Control+Option** with **V** to float, **F** for fullscreen,
-**/** to change tile orientation and **−** or **=** to resize.
+The [shortcuts](docs/terminal.md) follow Omarchy where possible. Use
+**Control+Option** as Super on any keyboard. **Super+Shift+digit** moves the
+window and follows it (0 selects workspace 10). Since Super already uses
+Control and Option, add **Command** to send without following, or use
+**Super+Command+Tab** to return to the last workspace. Shift+arrows with
+Super move windows using AeroSpace's tiling tree, which can change the split
+instead of swapping two windows.
 
 ### Mac keyboard
 
-On the built-in keyboard, Caps Lock sends Escape. The macOS module installs
-a one-shot LaunchAgent that runs `hidutil` at login. External keyboards are
-untouched. Keep additional built-in key remaps in the same UserKeyMapping
-list because hidutil replaces the entire list.
+After bootstrap, open Karabiner-Elements and follow its
+[permission prompts](https://karabiner-elements.pqrs.org/docs/getting-started/installation/).
+On the built-in keyboard, tap **Caps Lock** for Escape or hold it as Super.
+External Caps Lock keys keep their normal behavior. Edit the
+[managed profile](macos/karabiner/karabiner.json) in this repo and run
+`mise dot apply`. Back up any existing Karabiner profile before first deployment.
+
+If upgrading from the old Caps Lock mapping, move
+`~/Library/LaunchAgents/dev.mise.caps-to-escape.plist` out of LaunchAgents
+if present, then restart the Mac to clear the previous `hidutil` mapping.
 
 ### Rex appearance on macOS
 

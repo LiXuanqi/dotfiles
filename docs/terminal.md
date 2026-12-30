@@ -44,7 +44,8 @@
 | Homebrew | Mac packages | `mise bootstrap packages status` · `mise bootstrap packages apply` |
 | OrbStack | Runs Docker on macOS | `orb start` · `orb status` · `orb stop` |
 | Docker | Manages containers and images | `docker ps` list containers · `docker compose up` start services · `docker compose down` remove services |
-| AeroSpace | Tiles macOS windows | Hold **Ctrl+Option** · **Enter** opens or focuses Rex · **G** opens or focuses ChatGPT · arrows focus · digits switch workspace · add **Shift** to move · `[` previous · `]` next · **Tab** last visited |
+| Karabiner-Elements | Remaps built-in Caps Lock | Tap for **Esc** · hold for **Super** (**Ctrl+Option**) |
+| AeroSpace | Tiles macOS windows | Hold **Super** · **Enter** Rex · **Shift+A** ChatGPT · arrows focus · **Shift+arrows** move · digits switch workspace · **Shift+digit** move and follow · **Cmd+Shift+digit** send only · **Tab** next · **Shift+Tab** previous · **Cmd+Tab** last visited · **T** float · **J** rotate split · **F** fullscreen · **W** close · **−** / **=** resize width (add **Shift** for height) |
 
 ## Emacs
 

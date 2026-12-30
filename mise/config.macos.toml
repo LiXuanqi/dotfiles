@@ -19,7 +19,8 @@
 "brew-cask:d12frosted/emacs-plus/emacs-plus-app" = { version = "latest", env = "emacs-plus" }
 "brew-cask:orbstack" = "latest"
 
-# Window management
+# Window management and keyboard
+"brew-cask:karabiner-elements" = "latest"
 "brew-cask:nikitabobko/tap/aerospace" = "latest"
 
 # Fonts
@@ -29,13 +30,4 @@
 "~/.config/emacs/lisp/init-macos.el" = { source = "~/dev/dotfiles/macos/emacs/init-macos.el", mode = "copy" }
 "~/.config/aerospace/aerospace.toml" = { source = "~/dev/dotfiles/macos/aerospace/aerospace.toml", mode = "copy" }
 "~/.config/rex/init.lua" = { source = "~/dev/dotfiles/macos/rex/init.lua", mode = "copy" }
-
-# Built-in keyboard only. Keep any future hidutil mappings in this same list.
-[bootstrap.macos.launchd.agents.caps-to-escape]
-program = "/usr/bin/hidutil"
-args = [
-    "property",
-    "--matching", '{"PrimaryUsagePage":1,"PrimaryUsage":6,"Built-In":true}',
-    "--set", '{"UserKeyMapping":[{"HIDKeyboardModifierMappingSrc":0x700000039,"HIDKeyboardModifierMappingDst":0x700000029}]}',
-]
-run_at_load = true
+"~/.config/karabiner/karabiner.json" = { source = "~/dev/dotfiles/macos/karabiner/karabiner.json", mode = "copy" }
