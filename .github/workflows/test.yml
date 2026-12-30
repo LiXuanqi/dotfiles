@@ -1,0 +1,37 @@
+name: Test dotfiles
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  linux:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        base: ['ubuntu:24.04', 'archlinux:base']
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: docker build --build-arg BASE="${{ matrix.base }}" -t dotfiles-test tests
+      - run: docker run --rm -v "$PWD:/repo:ro" dotfiles-test --preview
+
+  macos:
+    runs-on: macos-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install mise and select Homebrew Ruby
+        env:
+          VERSION: 2026.12.14
+        run: |
+          curl -fsSL "https://github.com/jdx/mise/releases/download/v$VERSION/mise-v$VERSION-macos-arm64.tar.gz" -o "$RUNNER_TEMP/mise.tar.gz"
+          tar -xzf "$RUNNER_TEMP/mise.tar.gz" -C "$RUNNER_TEMP" mise/bin/mise
+          echo "$RUNNER_TEMP/mise/bin" >> "$GITHUB_PATH"
+          echo "$(brew --repository)/Library/Homebrew/vendor/portable-ruby/current/bin" >> "$GITHUB_PATH"
+      - run: python3 tests/run.py --preview

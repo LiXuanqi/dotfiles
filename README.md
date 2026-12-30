@@ -256,6 +256,32 @@ Only listed targets are deployed. Leave machine-specific overrides and credentia
 Use `permissions = "0600"` for restricted files and `"0755"` for executable scripts.
 Gate Linux GUI entries with `variants = [{ profile = "desktop" }]`.
 
+## Tests
+
+Run `python3 tests/run.py` from the checkout with Git, Zsh, mise and Python
+3.11+ available. ShellCheck runs when installed. Each test deploys twice
+in a temporary home and checks setup conflicts, platform selection, file
+contents, permissions and quiet shell startup. Linux runs both server and
+desktop profiles. The desktop-only test file exists only in the temporary home.
+
+Add `--preview` to check package selection and run `mise bootstrap --dry-run`.
+This needs network access and the platform's package manager. On macOS use
+the Homebrew Ruby workaround above if needed. Tests never install the declared
+packages or runtimes.
+
+GitHub Actions runs the previews on macOS, Ubuntu and Arch Linux. To run
+the Ubuntu job locally with Docker, use the following commands.
+
+```sh
+docker build -t dotfiles-test tests
+docker run --rm -v "$PWD:/repo:ro" dotfiles-test --preview
+```
+
+For Arch, add `--build-arg BASE=archlinux:base` to the build. On Apple Silicon
+also pass `--platform linux/amd64` to both Docker commands for Arch. During
+that emulated build, pacman's downloader skips its x86 syscall filter because
+it fails under emulation. Native builds keep the default filter.
+
 ## Daily workflow
 
 - Edit the source in `~/dev/dotfiles`. Run `mise dot diff`, then `mise dot apply`.
