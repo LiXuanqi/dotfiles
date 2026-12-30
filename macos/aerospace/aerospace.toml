@@ -3,6 +3,18 @@ start-at-login = true
 auto-reload-config = true
 persistent-workspaces = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '10']
 
+[[on-window-detected]]
+if = 'test %{app-bundle-id} = com.google.Chrome'
+run = 'move-node-to-workspace --focus-follows-window 3'
+
+[[on-window-detected]]
+if = 'test %{app-bundle-id} = com.openai.codex'
+run = 'move-node-to-workspace --focus-follows-window 4'
+
+[[on-window-detected]]
+if = 'test %{app-bundle-id} = com.superlogical.rex'
+run = 'move-node-to-workspace --focus-follows-window 5'
+
 [gaps]
 inner.horizontal = 6
 inner.vertical = 6
@@ -13,8 +25,9 @@ outer.bottom = 6
 
 [mode.main.binding]
 # Super is Control+Option, also available by holding built-in Caps Lock.
-ctrl-alt-enter = 'exec-and-forget /usr/bin/open -a Rex'
-ctrl-alt-shift-a = 'exec-and-forget /usr/bin/open -a ChatGPT'
+ctrl-alt-b = ['workspace 3', 'exec-and-forget /usr/bin/open -a "Google Chrome"']
+ctrl-alt-a = ['workspace 4', 'exec-and-forget /usr/bin/open -a ChatGPT']
+ctrl-alt-enter = ['workspace 5', 'exec-and-forget /usr/bin/open -a Rex']
 
 ctrl-alt-left = 'focus left'
 ctrl-alt-down = 'focus down'

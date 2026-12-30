@@ -169,6 +169,12 @@ Open AeroSpace after bootstrap and allow it under **System Settings → Privacy
 enables launch at login and automatic reload after `mise dot apply`.
 Run `aerospace config --config-path` to check the active file.
 
+Hold **Caps Lock** on the built-in keyboard and press **B** for Chrome
+(workspace **3**), **A** for ChatGPT (**4**) or **Enter** for Rex (**5**).
+Each shortcut switches to the assigned workspace and opens or focuses the app.
+New windows go to the same workspace and focus follows them. Workspaces **1**
+and **2** stay unassigned. You can move windows elsewhere after they open.
+
 The [shortcuts](docs/terminal.md) follow Omarchy where possible. Use
 **Control+Option** as Super on any keyboard. **Super+Shift+digit** moves the
 window and follows it (0 selects workspace 10). Since Super already uses
