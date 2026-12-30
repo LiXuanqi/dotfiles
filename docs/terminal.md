@@ -45,7 +45,7 @@
 | OrbStack | Runs Docker on macOS | `orb start` · `orb status` · `orb stop` |
 | Docker | Manages containers and images | `docker ps` list containers · `docker compose up` start services · `docker compose down` remove services |
 | Karabiner-Elements | Remaps built-in Caps Lock | Tap for **Esc** · hold for **Super** (**Ctrl+Option**) |
-| Keydex | Searches the macOS shortcut catalog | **Super+K** open · type to filter · **↑/↓** navigate · **Esc** close |
+| Keydex | Searches the macOS shortcut catalog | **Super+K** open · type to filter · **↑/↓** navigate · **Tab** next group · **Shift+Tab** previous group · **Page Up/Down** scroll · **Cmd+↑/↓** first or last · **Esc** close |
 | AeroSpace | Tiles macOS windows | Hold **Super** · **B** Chrome (3) · **A** ChatGPT (4) · **Enter** Rex (5) · arrows focus · **Shift+arrows** move · digits switch workspace · **Shift+digit** move and follow · **Cmd+Shift+digit** send only · **Tab** next · **Shift+Tab** previous · **Cmd+Tab** last visited · **T** float · **J** rotate split · **F** fullscreen · **W** close · **−** / **=** resize width (add **Shift** for height) |
 
 ## Emacs
